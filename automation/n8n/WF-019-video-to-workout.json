@@ -1,0 +1,252 @@
+{
+  "name": "WF-019 · Video description to workout",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "video-to-workout",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "keivan-wf-019"
+    },
+    {
+      "parameters": {
+        "keepOnlySet": false,
+        "values": {
+          "string": [
+            {
+              "name": "workflowId",
+              "value": "WF-019"
+            },
+            {
+              "name": "workflowSlug",
+              "value": "video-to-workout"
+            },
+            {
+              "name": "idempotencyKey",
+              "value": "={{ $json.idempotencyKey || ($json.body && $json.body.idempotencyKey) || $execution.id }}"
+            },
+            {
+              "name": "source",
+              "value": "n8n:WF-019"
+            },
+            {
+              "name": "receivedAt",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "prepare",
+      "name": "Prepare & idempotency",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Adds workflow identity plus an idempotency key. The API must reject duplicate keys with the same response."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.KEIVAN_API_BASE }}/automation/video-to-workout",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Keivan-Workflow",
+              "value": "WF-019"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotencyKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ workflowId: $json.workflowId, trigger: \"webhook\", idempotencyKey: $json.idempotencyKey, source: $json.source, payload: $json, agentCode: \"video_analyzer\" }) }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "call-api",
+      "name": "Call Keivan API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "notes": "Retries 3 times with backoff. Requires KEIVAN_API_BASE and a server-side API credential; no secret is stored in this JSON."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "ok",
+              "leftValue": "={{ $json.ok === false || ($json.error && $json.error.length > 0) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check",
+      "name": "If API accepted",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        700,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return {\n  ...item.json,\n  workflowId: 'WF-019',\n  loggedAt: new Date().toISOString(),\n  status: 'success'\n};"
+      },
+      "id": "success",
+      "name": "Log success",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const detail = item.json && item.json.error ? item.json.error : 'API rejected the request';\nthrow new Error('WF-019 failed: ' + detail);"
+      },
+      "id": "failure",
+      "name": "Raise error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare & idempotency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare & idempotency": {
+      "main": [
+        [
+          {
+            "node": "Call Keivan API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Keivan API": {
+      "main": [
+        [
+          {
+            "node": "If API accepted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Raise error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If API accepted": {
+      "main": [
+        [
+          {
+            "node": "Log success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Raise error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "workflowId": "WF-019",
+    "trigger": "webhook",
+    "category": "workout",
+    "file": "automation/n8n/WF-019-video-to-workout.json"
+  },
+  "tags": [
+    "workout",
+    "webhook"
+  ],
+  "notes": "WF-019 — لینک مجاز و توضیح کاربر را تحلیل و برنامه پیشنهادی می‌سازد؛ از دور زدن محدودیت پلتفرم پرهیز می‌کند."
+}
