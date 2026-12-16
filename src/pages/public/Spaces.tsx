@@ -6,6 +6,7 @@ import { useDatabase } from '@/stores/database';
 import { PublicFooter, PublicHeader } from '@/components/public-header';
 import { Badge } from '@/components/ui';
 import { formatNumber } from '@/lib/format';
+import { ILLUSTRATIVE_EN, ILLUSTRATIVE_FA, isIllustrativeSpace } from '@/lib/illustrative';
 import { cn } from '@/lib/utils';
 import type { SpaceCategory } from '@/types';
 
@@ -16,11 +17,7 @@ const FILTERS: { key: 'all' | SpaceCategory; fa: string; en: string }[] = [
   { key: 'functional', fa: 'فانکشنال', en: 'Functional' },
   { key: 'pilates', fa: 'پیلاتس و یوگا', en: 'Pilates & yoga' },
   { key: 'pool', fa: 'استخر', en: 'Pool' },
-  { key: 'snow', fa: 'اتاق برف', en: 'Snow room' },
   { key: 'sauna', fa: 'سونا و بخار', en: 'Sauna & steam' },
-  { key: 'massage', fa: 'ماساژ', en: 'Massage' },
-  { key: 'salon', fa: 'آرایشگاه', en: 'Salon' },
-  { key: 'carwash', fa: 'کارواش', en: 'Carwash' },
   { key: 'recovery', fa: 'ریکاوری', en: 'Recovery' },
   { key: 'cafe', fa: 'کافه و رستوران', en: 'Café & restaurant' }
 ];
@@ -46,8 +43,8 @@ export default function Spaces() {
           </h1>
           <p className="mt-3 text-sm leading-7 text-white/50 sm:text-base">
             {fa
-              ? 'دوازده فضای تخصصی کیوان؛ از سالن بدنسازی و استخر تا اتاق برف، ماساژ، آرایشگاه، کارواش و کافه — با رزرو یکپارچه و کنترل ظرفیت واقعی.'
-              : 'Twelve specialised K1 GYM SPORT spaces, from gym and pool to snow room, massage, salon, carwash and café — unified booking with real capacity control.'}
+              ? 'هشت فضای تخصصی آیس جیم؛ از سالن بدنسازی و استخر تا سونا، پیلاتس، ریکاوری و کافه — با رزرو یکپارچه و کنترل ظرفیت واقعی.'
+              : 'Eight specialised ICE GYM spaces, from gym and pool to sauna, pilates, recovery and café — unified booking with real capacity control.'}
           </p>
         </div>
 
@@ -83,6 +80,11 @@ export default function Spaces() {
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/20 to-transparent" />
+                {isIllustrativeSpace(space.slug) ? (
+                  <span className="absolute end-3 top-3 rounded-full border border-on-scrim/20 bg-scrim/60 px-2.5 py-1 text-[9px] text-on-scrim/70 backdrop-blur">
+                    {fa ? ILLUSTRATIVE_FA : ILLUSTRATIVE_EN}
+                  </span>
+                ) : null}
                 <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-2 text-on-scrim">
                   <div>
                     <p className="text-sm font-bold text-on-scrim drop-shadow">{fa ? space.nameFa : space.nameEn}</p>

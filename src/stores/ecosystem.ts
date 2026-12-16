@@ -571,7 +571,7 @@ export function createEcosystemActions(set: Set, get: Get): EcosystemActions {
         return { ok: true, code: plan.code, messageFa: plan.messageFa, messageEn: plan.messageEn, event };
       }
 
-      // Leisure services (pool, massage, car wash...) consume their own credit only.
+      // Non-training services (pool, recovery, aqua therapy...) consume their own credit only.
       if (walletType && service && !isTrainingVisit) {
         const consumption = planConsumption(state, {
           userId: input.userId,

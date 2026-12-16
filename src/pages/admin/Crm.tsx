@@ -61,7 +61,7 @@ export default function AdminCrm() {
       [fa ? 'نام' : 'Name', fa ? 'تلفن' : 'Phone', fa ? 'ایمیل' : 'Email'],
       ...audience.map((user) => [fa ? user.nameFa : user.nameEn, user.phone, user.email])
     ];
-    downloadFile(`keivan-segment-${segment}.csv`, toCsv(rows), 'text/csv');
+    downloadFile(`icegym-segment-${segment}.csv`, toCsv(rows), 'text/csv');
     toast(fa ? 'فهرست مخاطبان دانلود شد' : 'Audience list downloaded', 'success');
   };
 

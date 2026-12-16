@@ -379,7 +379,7 @@ export default function FoodPage() {
             {fa ? 'کد تخفیف' : 'Discount code'}
             <div className="relative mt-1">
               <Tag className="absolute end-2 top-1/2 size-3.5 -translate-y-1/2 text-white/25" />
-              <Input value={coupon} onChange={(e) => setCoupon(e.target.value)} placeholder="KEIVAN..." className="pe-8" />
+              <Input value={coupon} onChange={(e) => setCoupon(e.target.value)} placeholder="ICE10" className="pe-8" />
             </div>
           </label>
 

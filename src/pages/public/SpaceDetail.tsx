@@ -5,6 +5,7 @@ import { useDatabase } from '@/stores/database';
 import { PublicFooter, PublicHeader } from '@/components/public-header';
 import { Badge, Button, Card, EmptyState, brandTint } from '@/components/ui';
 import { formatNumber } from '@/lib/format';
+import { ILLUSTRATIVE_EN, ILLUSTRATIVE_FA, isIllustrativeSpace } from '@/lib/illustrative';
 import { spaceBySlug, servicesForSpace } from '@/lib/selectors';
 
 export default function SpaceDetail() {
@@ -35,6 +36,11 @@ export default function SpaceDetail() {
       <main>
         <section className="relative h-[46vh] min-h-[320px] overflow-hidden">
           <img src={space.images[0]} alt={title} className="h-full w-full object-cover" />
+          {isIllustrativeSpace(space.slug) ? (
+            <span className="absolute end-4 top-4 z-10 rounded-full border border-on-scrim/20 bg-scrim/60 px-3 py-1.5 text-[10px] text-on-scrim/75 backdrop-blur">
+              {fa ? ILLUSTRATIVE_FA + ' — غیرمستند' : ILLUSTRATIVE_EN + ' — not documentary'}
+            </span>
+          ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/55 to-scrim/10" />
           <div className="absolute inset-x-0 bottom-0">
             <div className="mx-auto max-w-[1400px] px-4 pb-8 text-on-scrim sm:px-6">

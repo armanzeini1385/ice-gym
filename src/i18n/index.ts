@@ -3,7 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import fa from './locales/fa';
 import en from './locales/en';
 
-const STORAGE_KEY = 'keivan-lang';
+const STORAGE_KEY = 'icegym-lang';
 
 function initialLanguage(): 'fa' | 'en' {
   try {

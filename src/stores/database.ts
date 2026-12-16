@@ -53,8 +53,8 @@ import {
   purchaseVip
 } from '@/lib/membership';
 
-const PERSIST_KEY = 'keivan-fitness-db';
-const PERSIST_VERSION = 4;
+const PERSIST_KEY = 'icegym-db';
+const PERSIST_VERSION = 5;
 
 function invoiceNo(): string {
   const n = Date.now().toString().slice(-7);
@@ -1186,8 +1186,8 @@ export const useDatabase = create<Store>()(
             makeNotification(
               userId,
               'membership',
-              'به K1 GYM SPORT خوش آمدید',
-              'Welcome to K1 GYM SPORT',
+              'به ICE GYM خوش آمدید',
+              'Welcome to ICE GYM',
               'پروفایل شما ساخته شد. برای شروع، برنامه تمرینی هوشمند بسازید.',
               'Your profile is ready. Generate your first smart workout plan.'
             ),

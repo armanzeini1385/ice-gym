@@ -171,7 +171,7 @@ export default function CoachClientDetail() {
       `${fa ? 'توصیه‌ها' : 'Recommendations'}:`,
       ...(fa ? report.recommendationsFa : report.recommendationsEn).map((r) => `- ${r}`)
     ].filter((line) => line !== '');
-    downloadFile(`keivan-client-${client.id}-${new Date().toISOString().slice(0, 10)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+    downloadFile(`icegym-client-${client.id}-${new Date().toISOString().slice(0, 10)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
     toast(t('progress.reportGenerated'), 'success');
   };
 

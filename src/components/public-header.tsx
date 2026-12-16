@@ -16,7 +16,7 @@ export function PublicHeader() {
   const links = [
     { to: '/', label: fa ? 'خانه' : 'Home', end: true },
     { to: '/spaces', label: fa ? 'فضای باشگاه' : 'Club spaces' },
-    { to: '/blog', label: fa ? 'مجله K1 GYM SPORT' : 'K1 GYM SPORT journal' }
+    { to: '/blog', label: fa ? 'مجله ICE GYM' : 'ICE GYM journal' }
   ];
   const menuLinks = [
     ...links,
@@ -156,7 +156,7 @@ export function PublicHeader() {
 
               <aside data-menu-aside className="flex flex-col gap-4 self-start rounded-3xl border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold text-white/40">
-                  {fa ? 'رزرو سرویس، استخر، ماساژ و بیشتر' : 'Book services, pool, massage and more'}
+                  {fa ? 'رزرو سرویس، استخر، سونا و بیشتر' : 'Book services, pool, sauna and more'}
                 </p>
                 <Link
                   to="/login"
@@ -166,9 +166,9 @@ export function PublicHeader() {
                   <CalendarDays size={17} /> {fa ? 'ورود و رزرو' : 'Sign in & book'}
                 </Link>
                 <div className="space-y-1.5 text-[11px] leading-6 text-white/40">
-                  <p>{fa ? 'شیراز، صدرا، گرین لند' : 'Sadra, Green Land, Shiraz'}</p>
-                  <p dir="ltr" className="text-start">0917 339 0032</p>
-                  <p>{fa ? 'شنبه تا پنجشنبه، ۶ صبح تا ۱۲ شب' : 'Sat–Thu, 6 AM – 12 AM'}</p>
+                  <p>{fa ? 'نشانی باشگاه — به‌زودی اعلام می‌شود' : 'Club address — to be announced'}</p>
+                  <p>{fa ? 'تلفن — به‌زودی اعلام می‌شود' : 'Phone — to be announced'}</p>
+                  <p>{fa ? 'ساعات کاری — به‌زودی اعلام می‌شود' : 'Opening hours — to be announced'}</p>
                 </div>
               </aside>
             </div>
@@ -188,11 +188,11 @@ export function PublicFooter() {
         <Logo />
         <p className="text-[11px] leading-6 text-white/35">
           {fa
-            ? 'K1 GYM SPORT — باشگاه، استخر، اتاق برف، ماساژ، آرایشگاه، کارواش و کافه در یک اکوسیستم.'
-            : 'K1 GYM SPORT — gym, pool, snow room, massage, salon, carwash and café in one ecosystem.'}
+            ? 'ICE GYM — بدنسازی، کراس‌فیت، استخر، سونا، پیلاتس، ریکاوری و کافه در یک اکوسیستم.'
+            : 'ICE GYM — strength, CrossFit, pool, sauna, pilates, recovery and café in one ecosystem.'}
         </p>
         <p className="text-[10px] text-white/25">
-          {fa ? 'شیراز، صدرا، گرین لند' : 'Sadra, Green Land, Shiraz'} · 0917 339 0032
+          {fa ? 'باشگاه بدنسازی و کراس‌فیت آیس جیم' : 'ICE GYM Fitness & CrossFit Club'}
         </p>
       </div>
     </footer>

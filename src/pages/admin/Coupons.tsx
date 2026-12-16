@@ -12,10 +12,6 @@ const SCOPES: { value: CouponScope; fa: string; en: string }[] = [
   { value: 'membership', fa: 'عضویت', en: 'Membership' },
   { value: 'training', fa: 'تمرین', en: 'Training' },
   { value: 'pool', fa: 'استخر', en: 'Pool' },
-  { value: 'snow', fa: 'اتاق برف', en: 'Snow' },
-  { value: 'massage', fa: 'ماساژ', en: 'Massage' },
-  { value: 'salon', fa: 'سالن زیبایی', en: 'Salon' },
-  { value: 'carwash', fa: 'کارواش', en: 'Carwash' },
   { value: 'spa', fa: 'اسپا', en: 'Spa' },
   { value: 'recovery', fa: 'ریکاوری', en: 'Recovery' },
   { value: 'food', fa: 'غذا', en: 'Food' }

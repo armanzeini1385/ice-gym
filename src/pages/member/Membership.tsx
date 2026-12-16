@@ -2,12 +2,12 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   BadgeCheck,
-  Car,
   Check,
   CreditCard,
   Crown,
   Download,
   Dumbbell,
+  HeartPulse,
   KeyRound,
   Lock,
   RefreshCw,
@@ -56,9 +56,8 @@ type PlanTab = 'standard' | 'coach_nutrition';
 type HistoryTab = 'consumption' | 'renewals' | 'payments';
 
 const SERVICE_ICONS: Record<string, ReactNode> = {
-  carwash: <Car className="size-3.5" />,
   swimming: <Waves className="size-3.5" />,
-  massage: <Sparkles className="size-3.5" />,
+  recovery: <HeartPulse className="size-3.5" />,
   towel: <Stamp className="size-3.5" />
 };
 
@@ -119,7 +118,7 @@ export default function Membership() {
         .filter(
           (c) =>
             c.userId === me?.id &&
-            ['carwash', 'swimming', 'massage'].includes(c.serviceType) &&
+            ['swimming', 'recovery'].includes(c.serviceType) &&
             !creditExpired(c)
         )
         .map((c) => ({ credit: c, remaining: creditBalance(db, c.id) })),
@@ -226,7 +225,7 @@ export default function Membership() {
 
   const downloadInvoice = (payment: Payment) => {
     const lines = [
-      fa ? 'فاکتور K1 GYM SPORT' : 'K1 GYM SPORT invoice',
+      fa ? 'فاکتور ICE GYM' : 'ICE GYM invoice',
       `${t('membership.invoiceNo')}: ${payment.invoiceNo}`,
       `${fa ? 'تاریخ' : 'Date'}: ${formatDate(payment.paidAt, fa ? 'fa' : 'en')}`,
       `${fa ? 'شرح' : 'Item'}: ${payment.titleFa}`,
@@ -234,10 +233,10 @@ export default function Membership() {
       `${t('membership.paymentMethod')}: ${payment.method}`,
       `${t('membership.status')}: ${payment.status}`,
       '',
-      fa ? 'آدرس: شیراز، صدرا، مجموعه ورزشی کیوان' : 'Address: Keivan Sports Complex, Sadra, Shiraz',
-      fa ? 'تلفن: ۰۹۱۷۳۳۹۰۰۳۲' : 'Phone: +98 917 339 0032'
+      fa ? 'نشانی: به‌زودی اعلام می‌شود' : 'Address: to be announced',
+      fa ? 'تلفن: به‌زودی اعلام می‌شود' : 'Phone: to be announced'
     ];
-    downloadFile(`k1-invoice-${payment.invoiceNo}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+    downloadFile(`icegym-invoice-${payment.invoiceNo}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
     toast(t('membership.downloadInvoice'), 'success');
   };
 
@@ -392,13 +391,13 @@ export default function Membership() {
             {vipCredits.length === 0 ? (
               <p className="rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-[11px] text-white/35">
                 {fa
-                  ? 'هنوز اعتبار استخر، ماساژ یا کارواش ندارید. پکیج ویژه پایین صفحه را ببینید.'
-                  : 'No pool, massage or car-wash credit yet. See the VIP package below.'}
+                  ? 'هنوز اعتبار استخر، ریکاوری یا خدمات ویژه ندارید. پکیج ویژه پایین صفحه را ببینید.'
+                  : 'No pool, recovery or VIP service credit yet. See the VIP package below.'}
               </p>
             ) : (
               <div className="space-y-2">
                 {vipCredits.map(({ credit, remaining: creditRemaining }) => {
-                  const label = VIP_SERVICE_LABELS[credit.serviceType as 'carwash' | 'swimming' | 'massage'];
+                  const label = VIP_SERVICE_LABELS[credit.serviceType as 'swimming' | 'recovery'];
                   return (
                     <div key={credit.id} className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
                       <div className="flex items-center gap-2">
@@ -420,8 +419,8 @@ export default function Membership() {
             )}
             <p className="text-[10px] leading-5 text-white/30">
               {fa
-                ? 'استفاده از استخر، ماساژ یا کارواش فقط از اعتبار همان خدمت کم می‌کند و جلسه تمرین را مصرف نمی‌کند.'
-                : 'Using pool, massage or car wash only consumes that service credit and never a training session.'}
+                ? 'استفاده از استخر یا ریکاوری فقط از اعتبار همان خدمت کم می‌کند و جلسه تمرین را مصرف نمی‌کند.'
+                : 'Using pool or recovery only consumes that service credit and never a training session.'}
             </p>
           </Card>
 
@@ -774,7 +773,7 @@ export default function Membership() {
               <Input
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
-                placeholder="KEIVAN..."
+                placeholder="ICE10"
                 dir="ltr"
                 className={cn(couponCheck && !couponCheck.ok && 'border-coral/50')}
               />
@@ -833,7 +832,7 @@ export default function Membership() {
           <div className="space-y-3">
             <div className="flex items-center gap-2.5 rounded-xl bg-white/5 p-3">
               <BrandMark height={34} />
-              <span className="text-[10px] font-semibold text-white/45">{fa ? 'رسید K1 GYM SPORT' : 'K1 GYM SPORT receipt'}</span>
+              <span className="text-[10px] font-semibold text-white/45">{fa ? 'رسید ICE GYM' : 'ICE GYM receipt'}</span>
             </div>
             <div className="space-y-1.5 rounded-xl bg-white/5 p-3 text-xs">
               <div className="flex justify-between"><span className="text-white/40">{t('membership.invoiceNo')}</span><span dir="ltr">{invoice.invoiceNo}</span></div>

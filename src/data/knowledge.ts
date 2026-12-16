@@ -5,13 +5,13 @@ const now = new Date().toISOString();
 export const seedKnowledge: KnowledgeDoc[] = [
   {
     id: 'kb-club-rules',
-    titleFa: 'قوانین مجموعه ورزشی کیوان',
-    titleEn: 'Keivan Complex Rules',
+    titleFa: 'قوانین باشگاه آیس جیم',
+    titleEn: 'ICE GYM Club Rules',
     category: 'club',
     contentFa:
-      'مجموعه ورزشی کیوان صدرا در شیراز، صدرا، گرین لند واقع شده است. ساعت کاری: شنبه تا چهارشنبه ۶ صبح تا ۱۲ شب و پنجشنبه ۶ صبح تا ۱۲ شب. تلفن: ۰۹۱۷۳۳۹۰۰۳۲. اینستاگرام: k1.gym.sport. دو سالن مجزا برای آقایان و بانوان، استخر، اتاق برف، سونا، ماساژ، سالن زیبایی، کارواش و کافه فعال است. استفاده از دمپایی مناسب، حوله شخصی و لباس ورزشی الزامی است. تجهیزات را پس از استفاده در جای خود قرار دهید. رزرو سرویس تا ۳ ساعت قبل قابل لغو است و در صورت لغو، نفر اول لیست انتظار جایگزین می‌شود.',
+      'باشگاه بدنسازی و کراس‌فیت آیس جیم با سالن‌های مجزای بدنسازی آقایان و بانوان، فضای تمرین عملکردی، پیلاتس، استخر، سونا، فضای ریکاوری و کافه فعال است. نشانی، شماره تماس و ساعات کاری به‌زودی از طریق همین صفحه اعلام می‌شود. استفاده از دمپایی مناسب، حوله شخصی و لباس ورزشی الزامی است. تجهیزات را پس از استفاده در جای خود قرار دهید. رزرو سرویس تا ۳ ساعت قبل قابل لغو است و در صورت لغو، نفر اول لیست انتظار جایگزین می‌شود.',
     contentEn:
-      'Keivan Sadra complex is located in Sadra, Green Land, Shiraz. Hours: Saturday to Wednesday 6 AM to 12 AM, Thursday 6 AM to 12 AM. Phone 09173390032, Instagram k1.gym.sport. Separate men’s and women’s halls, pool, sauna, pilates and aerobics. Proper shoes, personal towel and sportswear are required. Return equipment after use. Class cancellation is allowed up to 3 hours before; the first person on the waiting list is promoted.',
+      'ICE GYM Fitness & CrossFit Club has separate men’s and women’s gym halls, a functional training zone, pilates, a pool, sauna, recovery space and café. The address, phone number and opening hours will be announced here soon. Proper shoes, a personal towel and sportswear are required. Return equipment after use. Class cancellation is allowed up to 3 hours before; the first person on the waiting list is promoted.',
     updatedAt: now
   },
   {
@@ -53,9 +53,9 @@ export const seedKnowledge: KnowledgeDoc[] = [
     titleEn: 'Membership & Payments',
     category: 'faq',
     contentFa:
-      'پلن پایه ۳۰ روزه، پلن حرفه‌ای ۹۰ روزه و پلن ویژه ۱۸۰ روزه است. تمدید از طریق پنل کاربری یا پذیرش باشگاه انجام می‌شود. اشتراک در آستانه انقضا ۷ روز قبل در پنل نمایش داده می‌شود. در صورت فریز، روزهای باقی‌مانده محفوظ می‌ماند. فاکتور هر پرداخت در بخش اشتراک قابل دانلود است. برای مشکل پرداخت با شماره ۰۹۱۷۳۳۹۰۰۳۲ تماس بگیرید.',
+      'پلن پایه ۳۰ روزه، پلن حرفه‌ای ۹۰ روزه و پلن ویژه ۱۸۰ روزه است. تمدید از طریق پنل کاربری یا پذیرش باشگاه انجام می‌شود. اشتراک در آستانه انقضا ۷ روز قبل در پنل نمایش داده می‌شود. در صورت فریز، روزهای باقی‌مانده محفوظ می‌ماند. فاکتور هر پرداخت در بخش اشتراک قابل دانلود است. برای مشکل پرداخت از طریق بخش پشتیبانی پنل کاربری پیام بدهید.',
     contentEn:
-      'Basic is 30 days, Pro 90 days and Elite 180 days. Renew from the member panel or reception. Expiring memberships are shown 7 days in advance. Frozen memberships keep remaining days. Every payment invoice is downloadable in the membership page. For payment issues call 09173390032.',
+      'Basic is 30 days, Pro 90 days and Elite 180 days. Renew from the member panel or reception. Expiring memberships are shown 7 days in advance. Frozen memberships keep remaining days. Every payment invoice is downloadable in the membership page. For payment issues, message support from the member panel.',
     updatedAt: now
   },
   {

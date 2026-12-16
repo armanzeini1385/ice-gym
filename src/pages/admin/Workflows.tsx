@@ -76,7 +76,7 @@ export default function AdminWorkflows() {
 
   const exportRegistry = () => {
     downloadFile(
-      'keivan-workflow-registry.json',
+      'icegym-workflow-registry.json',
       JSON.stringify(
         workflowRegistry.map((workflow) => ({
           ...workflow,

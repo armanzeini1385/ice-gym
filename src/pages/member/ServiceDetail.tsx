@@ -1,19 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, CalendarCheck, CheckCircle2, Clock, Droplets, ShieldAlert, Snowflake, Sparkles, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarCheck, CheckCircle2, Clock, Droplets, Sparkles, Users } from 'lucide-react';
 import { useDatabase } from '@/stores/database';
 import { Badge, Card, EmptyState, brandTint } from '@/components/ui';
-import { HairTryOn } from '@/components/hair-try-on';
 import { formatNumber } from '@/lib/format';
-
-const STAGES = [
-  { key: 'registered', fa: 'ثبت سفارش', en: 'Registered' },
-  { key: 'accepted', fa: 'پذیرش', en: 'Accepted' },
-  { key: 'washing', fa: 'شست‌وشو', en: 'Washing' },
-  { key: 'quality', fa: 'کنترل کیفیت', en: 'Quality check' },
-  { key: 'ready', fa: 'آماده تحویل', en: 'Ready' },
-  { key: 'delivered', fa: 'تحویل شد', en: 'Delivered' }
-];
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -126,39 +116,7 @@ export default function ServiceDetail() {
         </div>
       ) : null}
 
-      {service.category === 'snow' ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Card className="space-y-3">
-            <p className="flex items-center gap-1.5 text-sm font-bold"><Snowflake className="size-4 text-teal" /> {fa ? 'پکیج‌های اتاق برف' : 'Snow room packages'}</p>
-            <div className="grid grid-cols-3 gap-2">
-              {service.durations.map((d) => (
-                <div key={d} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
-                  <p className="text-lg font-extrabold text-teal">{formatNumber(d, fa)}</p>
-                  <p className="text-[10px] text-white/35">{fa ? 'دقیقه' : 'minutes'}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-[11px] leading-6 text-white/45">
-              {fa
-                ? 'هر پکیج شامل ورود کنترل‌شده، حوله، دمپایی و راهنمای پس از جلسه است. زمان‌بندی توسط متخصص ایمنی تأیید می‌شود.'
-                : 'Each package includes controlled entry, towel, slippers and aftercare guidance. Timing is approved by the safety specialist.'}
-            </p>
-          </Card>
-          <Card className="space-y-2">
-            <p className="flex items-center gap-1.5 text-sm font-bold"><ShieldAlert className="size-4 text-warn" /> {fa ? 'موارد منع مصرف' : 'Contraindications'}</p>
-            <ul className="list-inside list-disc space-y-1 text-[11px] leading-6 text-white/50">
-              {(fa ? service.contraindicationsFa : service.contraindicationsEn)?.map((c) => <li key={c}>{c}</li>)}
-            </ul>
-            <p className="rounded-xl bg-white/[0.03] p-2.5 text-[10px] leading-5 text-white/40">
-              {fa
-                ? 'پس از جلسه: ۱۰ دقیقه استراحت در فضای معتدل، نوشیدن آب و پرهیز از حمام گرم فوری.'
-                : 'Aftercare: 10 minutes rest in a temperate area, hydration, and avoid an immediate hot shower.'}
-            </p>
-          </Card>
-        </div>
-      ) : null}
-
-      {service.category === 'massage' || service.category === 'salon' || service.category === 'recovery' ? (
+      {service.category === 'recovery' ? (
         <Card className="space-y-3">
           <p className="text-sm font-bold">{fa ? 'متخصصان این خدمت' : 'Specialists for this service'}</p>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -181,42 +139,6 @@ export default function ServiceDetail() {
             ))}
             {specialists.length === 0 ? <p className="text-[11px] text-white/35">{fa ? 'متخصص فعالی ثبت نشده.' : 'No active specialist.'}</p> : null}
           </div>
-        </Card>
-      ) : null}
-
-      {service.category === 'carwash' ? (
-        <Card className="space-y-4">
-          <p className="text-sm font-bold">{fa ? 'مسیر سفارش کارواش' : 'Carwash order journey'}</p>
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-            {STAGES.map((stage, index) => (
-              <div key={stage.key} className="flex min-w-[110px] items-center gap-2">
-                <div className="flex flex-col items-center gap-1.5">
-                  <span className="grid size-8 place-items-center rounded-full border border-lime/25 bg-lime/10 text-[10px] font-bold text-lime">
-                    {formatNumber(index + 1, fa)}
-                  </span>
-                  <span className="text-[9px] text-white/45">{fa ? stage.fa : stage.en}</span>
-                </div>
-                {index < STAGES.length - 1 ? <span className="mb-4 h-px w-6 bg-white/10" /> : null}
-              </div>
-            ))}
-          </div>
-          <p className="text-[11px] leading-6 text-white/45">
-            {fa
-              ? 'سفارش با کد یکتا ثبت می‌شود؛ پذیرش، شست‌وشو، کنترل کیفیت، آماده تحویل و تحویل خودرو گام‌به‌گام در داشبورد کارواش دنبال می‌شود. تخفیف اعضا روی همین سفارش اعمال می‌شود.'
-              : 'Each order gets a unique code; acceptance, washing, quality check, ready and delivery are tracked step by step. Member discounts apply to the same order.'}
-          </p>
-        </Card>
-      ) : null}
-
-      {service.category === 'salon' ? (
-        <Card className="space-y-3">
-          <div>
-            <p className="text-sm font-bold">{fa ? 'پروت زنده مدل مو' : 'Live hair try-on'}</p>
-            <p className="mt-1 text-[11px] leading-6 text-white/45">
-              {fa ? 'رنگ و مدل را روی عکس خودتان ببینید؛ پردازش کاملاً محلی است.' : 'Preview colour and style on your own photo; processing is fully local.'}
-            </p>
-          </div>
-          <HairTryOn fa={fa} />
         </Card>
       ) : null}
 

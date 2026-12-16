@@ -113,7 +113,7 @@ export default function AdminFinance() {
             'paid'
           ]))
     ];
-    downloadFile(`keivan-${tab}-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows), 'text/csv');
+    downloadFile(`icegym-${tab}-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows), 'text/csv');
     toast(fa ? 'خروجی Excel دانلود شد' : 'Excel export downloaded', 'success');
   };
 

@@ -2,29 +2,29 @@
 <html lang="fa" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="/brand/k1-mark-192.webp" type="image/webp" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="%BASE_URL%brand/ice-logo-192.webp" type="image/webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B120E" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F6FBF4" media="(prefers-color-scheme: light)" />
-    <meta name="application-name" content="K1 GYM SPORT" />
-    <meta name="apple-mobile-web-app-title" content="K1 GYM SPORT" />
+    <meta name="theme-color" content="#061F30" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EAF7FC" media="(prefers-color-scheme: light)" />
+    <meta name="application-name" content="ICE GYM" />
+    <meta name="apple-mobile-web-app-title" content="ICE GYM" />
     <meta
       name="description"
-      content="K1 GYM SPORT — اکوسیستم هوشمند ورزش، مربی هوش مصنوعی، برنامه تمرین و تغذیه شخصی‌سازی‌شده در مجموعه ورزشی کیوان صدرا شیراز"
+      content="ICE GYM — اکوسیستم هوشمند ورزش، مربی هوش مصنوعی، برنامه تمرین و تغذیه شخصی‌سازی‌شده در باشگاه آیس جیم"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="K1 GYM SPORT" />
-    <meta property="og:title" content="K1 GYM SPORT — باشگاه ورزشی کیوان صدرا" />
-    <meta property="og:description" content="باشگاه، استخر، ماساژ، مربی هوشمند و رزرو آنلاین خدمات در شیراز، صدرا" />
-    <meta property="og:image" content="%BASE_URL%brand/k1-share.png" />
+    <meta property="og:site_name" content="ICE GYM" />
+    <meta property="og:title" content="ICE GYM — باشگاه بدنسازی و کراس‌فیت آیس جیم" />
+    <meta property="og:description" content="بدنسازی، کراس‌فیت، استخر، سونا، مربی هوشمند و رزرو آنلاین خدمات در باشگاه آیس جیم" />
+    <meta property="og:image" content="%BASE_URL%brand/ice-share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="%BASE_URL%brand/k1-share.png" />
-    <title>K1 GYM SPORT — باشگاه ورزشی کیوان صدرا</title>
+    <meta name="twitter:image" content="%BASE_URL%brand/ice-share.png" />
+    <title>ICE GYM — باشگاه بدنسازی و کراس‌فیت آیس جیم</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,28 +33,27 @@
     />
     <script>
       try {
-        var saved = JSON.parse(localStorage.getItem('keivan-fitness-db') || 'null');
+        var saved = JSON.parse(localStorage.getItem('icegym-db') || 'null');
         if (saved && saved.state && saved.state.theme && saved.state.theme.mode === 'light') {
           document.documentElement.classList.add('light');
         }
       } catch (e) {}
     </script>
     <style>
-      #k1-splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(60% 50% at 50% 42%, rgba(44,190,23,0.16), transparent 70%), #07100a; color: #fff; font-family: Peyda, Vazirmatn, Tahoma, sans-serif; }
-      html.light #k1-splash { background: radial-gradient(60% 50% at 50% 42%, rgba(44,190,23,0.14), transparent 70%), #f6fbf4; color: #0b120e; }
-      #k1-splash img { width: 76px; height: 96px; object-fit: contain; animation: k1-pulse 1.6s ease-in-out infinite; }
+      #k1-splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(60% 50% at 50% 42%, rgba(184,229,248,0.16), transparent 70%), #061f30; color: #fff; font-family: Peyda, Vazirmatn, Tahoma, sans-serif; }
+      html.light #k1-splash { background: radial-gradient(60% 50% at 50% 42%, rgba(111,190,226,0.18), transparent 70%), #eaf7fc; color: #061f30; }
+      #k1-splash img { width: auto; height: 52px; object-fit: contain; animation: k1-pulse 1.6s ease-in-out infinite; }
       #k1-splash b { font-size: 15px; letter-spacing: 0.22em; font-weight: 800; }
-      #k1-splash span { font-size: 11px; opacity: 0.55; }
-      @keyframes k1-pulse { 50% { transform: scale(0.94); filter: drop-shadow(0 0 18px rgba(116,244,1,0.45)); } }
+      #k1-splash span { font-size: 11px; opacity: 0.6; }
+      @keyframes k1-pulse { 50% { transform: scale(0.96); filter: drop-shadow(0 0 18px rgba(184,229,248,0.55)); } }
       @media (prefers-reduced-motion: reduce) { #k1-splash img { animation: none; } }
     </style>
   </head>
   <body>
     <div id="root">
-      <div id="k1-splash" role="status" aria-label="K1 GYM SPORT">
-        <img src="%BASE_URL%brand/k1-mark-192.webp" alt="K1 GYM SPORT" width="76" height="96" />
-        <b>K1 GYM SPORT</b>
-        <span>باشگاه ورزشی کیوان صدرا</span>
+      <div id="k1-splash" role="status" aria-label="ICE GYM">
+        <img src="%BASE_URL%brand/ice-logo-192.webp" alt="ICE GYM" height="52" />
+        <span>باشگاه بدنسازی و کراس‌فیت آیس جیم</span>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

@@ -14,10 +14,7 @@ const SERVICE_TYPES: { value: WalletServiceType; fa: string; en: string }[] = [
   { value: 'private_training', fa: 'تمرین خصوصی', en: 'Private training' },
   { value: 'swimming', fa: 'شنا', en: 'Swimming' },
   { value: 'aqua_therapy', fa: 'آکواتراپی', en: 'Aqua therapy' },
-  { value: 'snow', fa: 'اتاق برف', en: 'Snow room' },
-  { value: 'massage', fa: 'ماساژ', en: 'Massage' },
-  { value: 'recovery', fa: 'ریکاوری', en: 'Recovery' },
-  { value: 'salon_package', fa: 'پکیج سالن زیبایی', en: 'Salon package' }
+  { value: 'recovery', fa: 'ریکاوری', en: 'Recovery' }
 ];
 
 export default function AdminWallet() {

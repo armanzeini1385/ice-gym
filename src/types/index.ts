@@ -15,21 +15,13 @@ export type SpaceCategory =
   | 'functional'
   | 'pilates'
   | 'pool'
-  | 'snow'
   | 'sauna'
-  | 'massage'
-  | 'salon'
-  | 'carwash'
   | 'recovery'
   | 'cafe';
 
 export type ServiceCategory =
   | 'training'
   | 'pool'
-  | 'snow'
-  | 'massage'
-  | 'salon'
-  | 'carwash'
   | 'spa'
   | 'recovery'
   | 'food';
@@ -217,11 +209,7 @@ export type WalletServiceType =
   | 'private_training'
   | 'swimming'
   | 'aqua_therapy'
-  | 'snow'
-  | 'massage'
-  | 'carwash'
-  | 'recovery'
-  | 'salon_package';
+  | 'recovery';
 
 export interface WalletCredit {
   id: string;
@@ -456,7 +444,7 @@ export interface MembershipTransaction {
   at: string;
 }
 
-export type VipCreditService = 'carwash' | 'swimming' | 'massage';
+export type VipCreditService = 'swimming' | 'recovery';
 
 export interface VipPackageItem {
   serviceType: VipCreditService | 'towel';

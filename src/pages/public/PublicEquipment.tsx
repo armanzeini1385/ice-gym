@@ -116,19 +116,21 @@ export default function PublicEquipment() {
                 <Card className="text-center">
                   <p className="text-xs font-bold">{lang === 'fa' ? 'اشتراک‌گذاری راهنما' : 'Share this guide'}</p>
                   <div className="mt-3 flex justify-center rounded-xl bg-white p-3">
-                    <QRCodeSVG value={window.location.href} size={120} bgColor="#ffffff" fgColor="#0B120E" />
+                    <QRCodeSVG value={window.location.href} size={120} bgColor="#ffffff" fgColor="#061F30" />
                   </div>
                   <p className="mt-3 text-[10px] leading-5 text-white/40">
                     {lang === 'fa' ? 'این کد روی دستگاه نصب شده است.' : 'This code is mounted on the machine.'}
                   </p>
                 </Card>
                 <Card>
-                  <p className="text-xs font-bold">{lang === 'fa' ? 'مجموعه کیوان' : 'Keivan complex'}</p>
+                  <p className="text-xs font-bold">{lang === 'fa' ? 'باشگاه آیس جیم' : 'ICE GYM'}</p>
                   <p className="mt-2 text-[11px] leading-6 text-white/45">{lang === 'fa' ? db.settings.addressFa : db.settings.addressEn}</p>
-                  <p className="text-[11px] text-white/45">{db.settings.phone}</p>
-                  <a href={db.settings.mapUrl} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-1 text-[11px] text-lime hover:underline">
-                    {lang === 'fa' ? 'مسیریابی' : 'Directions'} <ArrowLeft size={12} />
-                  </a>
+                  {db.settings.phone ? <p className="text-[11px] text-white/45">{db.settings.phone}</p> : null}
+                  {db.settings.mapUrl ? (
+                    <a href={db.settings.mapUrl} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-1 text-[11px] text-lime hover:underline">
+                      {lang === 'fa' ? 'مسیریابی' : 'Directions'} <ArrowLeft size={12} />
+                    </a>
+                  ) : null}
                 </Card>
               </div>
             </div>

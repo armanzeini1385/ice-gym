@@ -60,56 +60,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── K1 GYM SPORT · brand palette (sampled from the official logo) ── */
+/* ── ICE GYM · brand palette (extracted from the official ICE GYM logo) ── */
 :root {
-  --k1-neon: 116 244 1; /* #74F401 — glow at the heart of the K */
-  --k1-primary: 44 190 23; /* #2CBE17 — Primary Green */
-  --k1-secondary: 13 149 30; /* #0D951E — Secondary Green */
-  --k1-deep: 2 71 20; /* #024714 — Deep Green */
+  --k1-neon: 218 243 253; /* #DAF3FD — icy glow at the edge of the letters */
+  --k1-primary: 184 229 248; /* #B8E5F8 — Ice Blue */
+  --k1-secondary: 111 190 226; /* #6FBEE2 — Deep Ice Blue */
+  --k1-deep: 6 31 48; /* #061F30 — Primary Navy */
   --k1-white: 255 255 255; /* #FFFFFF */
-  --k1-charcoal: 11 18 14; /* #0B120E — Charcoal */
-  --k1-gray: 120 134 126; /* #78867E — Neutral Gray */
-  --k1-ink: 4 20 9; /* text on bright green fills */
-  --k1-paper: 246 251 244; /* green-tinted white of the business card */
+  --k1-charcoal: 23 27 32; /* #171B20 — Charcoal */
+  --k1-gray: 138 152 166; /* #8A98A6 — Cool Neutral Gray */
+  --k1-ink: 6 31 48; /* text on bright ice fills */
+  --k1-paper: 234 247 252; /* #EAF7FC — Ice White */
 }
 
-/* ── Design tokens · Dark (default): deep green-black ─────────────── */
+/* ── Design tokens · Dark (default): deep navy ────────────────────── */
 :root {
   --white: 255 255 255;
-  --ink-950: 3 9 5;
-  --ink-900: 5 12 8;
-  --ink-850: 8 17 11;
-  --ink-800: 11 23 15;
-  --ink-700: 18 33 23;
+  --ink-950: 3 10 17;
+  --ink-900: 4 13 21;
+  --ink-850: 7 20 31;
+  --ink-800: 10 27 41;
+  --ink-700: 16 38 56;
   --lime: var(--k1-primary);
-  --lime-soft: 82 212 44;
+  --lime-soft: 143 216 244;
   --lime-vivid: var(--k1-neon);
-  --teal: var(--k1-neon);
+  --teal: 154 226 250;
   --teal-deep: var(--k1-deep);
-  --coral: 255 96 84;
-  --warn: 251 191 36;
+  --coral: 255 115 102;
+  --warn: 250 196 92;
   --on-brand: var(--k1-ink);
-  --scrim: 2 8 4;
+  --scrim: 2 9 15;
   --on-scrim: 255 255 255;
 
-  --bg: 5 12 8;
-  --surface-1: 9 19 12;
-  --surface-2: 12 25 16;
-  --surface-3: 17 33 21;
-  --line: 168 236 150;
-  --sheen: rgba(150, 255, 120, 0.045);
-  --sheen-2: rgba(150, 255, 120, 0.008);
-  --inset-highlight: rgba(190, 255, 170, 0.07);
+  --bg: 4 13 21;
+  --surface-1: 8 23 36;
+  --surface-2: 11 30 46;
+  --surface-3: 15 38 57;
+  --line: 184 229 248;
+  --sheen: rgba(184, 229, 248, 0.05);
+  --sheen-2: rgba(184, 229, 248, 0.01);
+  --inset-highlight: rgba(220, 242, 252, 0.08);
   --card-shadow: 0 28px 64px -36px rgba(0, 0, 0, 0.92);
   --float-shadow: 0 20px 46px -20px rgba(0, 0, 0, 0.9);
-  --brand-shadow: 0 14px 34px -14px rgba(44, 190, 23, 0.7);
-  --glow: 0 0 48px rgba(116, 244, 1, 0.16);
-  --brand-gradient: linear-gradient(120deg, #74f401 0%, #2cbe17 48%, #0d951e 100%);
-  --backdrop: rgba(1, 6, 3, 0.68);
-  --glass-bg: rgba(9, 22, 13, 0.76);
-  --dropdown-bg: rgba(8, 19, 12, 0.985);
-  --ring-soft: rgba(44, 190, 23, 0.18);
-  --chart-grid: rgba(168, 236, 150, 0.07);
+  --brand-shadow: 0 14px 34px -14px rgba(111, 190, 226, 0.5);
+  --glow: 0 0 48px rgba(184, 229, 248, 0.16);
+  --brand-gradient: linear-gradient(120deg, #eaf7fc 0%, #b8e5f8 45%, #6fbee2 100%);
+  --backdrop: rgba(2, 9, 15, 0.7);
+  --glass-bg: rgba(6, 20, 32, 0.78);
+  --dropdown-bg: rgba(5, 17, 28, 0.985);
+  --ring-soft: rgba(111, 190, 226, 0.2);
+  --chart-grid: rgba(184, 229, 248, 0.07);
   --chart-axis: rgba(255, 255, 255, 0.4);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -119,69 +119,69 @@
 html.light {
   color-scheme: light;
   --white: var(--k1-charcoal);
-  --ink-950: 252 254 251;
-  --ink-900: 244 249 242;
+  --ink-950: 255 255 255;
+  --ink-900: 240 247 251;
   --ink-850: 255 255 255;
-  --ink-800: 234 244 231;
-  --ink-700: 218 233 214;
-  --lime: 8 133 27; /* #08851B — text-safe brand green on white (4.8:1) */
-  --lime-soft: 14 152 32;
-  --lime-vivid: var(--k1-primary);
-  --teal: 5 106 27; /* #056A1B — deep green for headings and accents (6.7:1) */
+  --ink-800: 226 239 246;
+  --ink-700: 210 229 240;
+  --lime: 11 78 116; /* #0B4E74 — text-safe deep ice blue on white */
+  --lime-soft: 15 104 148;
+  --lime-vivid: var(--k1-deep);
+  --teal: 6 31 48; /* #061F30 — primary navy for headings and accents */
   --teal-deep: var(--k1-deep);
-  --coral: 200 52 42;
-  --warn: 161 84 6;
+  --coral: 196 54 42;
+  --warn: 150 84 6;
   --on-brand: 255 255 255;
-  --scrim: 2 20 8;
+  --scrim: 3 18 30;
   --on-scrim: 255 255 255;
 
-  --bg: 244 249 242;
+  --bg: 240 247 251;
   --surface-1: 255 255 255;
-  --surface-2: 247 251 246;
-  --surface-3: 238 246 236;
-  --line: 10 66 28;
+  --surface-2: 244 249 252;
+  --surface-3: 231 242 249;
+  --line: 6 31 48;
   --sheen: rgba(255, 255, 255, 0.94);
   --sheen-2: rgba(255, 255, 255, 0.6);
   --inset-highlight: rgba(255, 255, 255, 0.95);
-  --card-shadow: 0 24px 50px -32px rgba(2, 71, 20, 0.26), 0 2px 6px -2px rgba(2, 71, 20, 0.06);
-  --float-shadow: 0 18px 38px -18px rgba(2, 71, 20, 0.26);
-  --brand-shadow: 0 14px 30px -14px rgba(8, 133, 27, 0.55);
-  --glow: 0 0 40px rgba(44, 190, 23, 0.14);
-  --brand-gradient: linear-gradient(120deg, #74f401 0%, #2cbe17 48%, #0d951e 100%);
-  --backdrop: rgba(2, 30, 10, 0.34);
+  --card-shadow: 0 24px 50px -32px rgba(6, 31, 48, 0.26), 0 2px 6px -2px rgba(6, 31, 48, 0.06);
+  --float-shadow: 0 18px 38px -18px rgba(6, 31, 48, 0.26);
+  --brand-shadow: 0 14px 30px -14px rgba(11, 78, 116, 0.5);
+  --glow: 0 0 40px rgba(111, 190, 226, 0.22);
+  --brand-gradient: linear-gradient(120deg, #eaf7fc 0%, #b8e5f8 45%, #6fbee2 100%);
+  --backdrop: rgba(6, 31, 48, 0.34);
   --glass-bg: rgba(255, 255, 255, 0.86);
   --dropdown-bg: rgba(255, 255, 255, 0.995);
-  --ring-soft: rgba(8, 133, 27, 0.18);
-  --chart-grid: rgba(10, 66, 28, 0.08);
-  --chart-axis: rgba(11, 18, 14, 0.5);
+  --ring-soft: rgba(11, 78, 116, 0.18);
+  --chart-grid: rgba(6, 31, 48, 0.08);
+  --chart-axis: rgba(23, 27, 32, 0.5);
 }
 
 html.light .mesh {
   background:
-    radial-gradient(58% 48% at 12% 0%, rgba(44, 190, 23, 0.12), transparent 60%),
-    radial-gradient(52% 44% at 92% 4%, rgba(116, 244, 1, 0.1), transparent 66%),
-    radial-gradient(46% 42% at 50% 100%, rgba(13, 149, 30, 0.07), transparent 62%);
+    radial-gradient(58% 48% at 12% 0%, rgba(111, 190, 226, 0.22), transparent 62%),
+    radial-gradient(52% 44% at 92% 4%, rgba(6, 31, 48, 0.1), transparent 66%),
+    radial-gradient(46% 42% at 50% 100%, rgba(184, 229, 248, 0.35), transparent 62%);
 }
 
 html.light .grid-bg {
-  background-image: linear-gradient(rgba(2, 71, 20, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(2, 71, 20, 0.06) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(6, 31, 48, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 31, 48, 0.06) 1px, transparent 1px);
 }
 
 html.light ::selection {
-  background: rgba(44, 190, 23, 0.26);
+  background: rgba(111, 190, 226, 0.35);
   color: rgb(var(--k1-charcoal));
 }
 
 html.light ::-webkit-scrollbar-track {
-  background: #eef6ec;
+  background: #e4f1f8;
 }
 html.light ::-webkit-scrollbar-thumb {
-  background: #c2dcbd;
-  border-color: #eef6ec;
+  background: #b3d4e6;
+  border-color: #e4f1f8;
 }
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: #9fc898;
+  background: #8ebfd9;
 }
 
 
@@ -203,7 +203,7 @@ html.light ::-webkit-scrollbar-thumb:hover {
     font-family: 'Space Grotesk', 'Peyda', 'Vazirmatn', system-ui, sans-serif;
   }
   ::selection {
-    background: rgba(44, 190, 23, 0.34);
+    background: rgba(184, 229, 248, 0.34);
     color: #fff;
   }
   ::-webkit-scrollbar {
@@ -211,15 +211,15 @@ html.light ::-webkit-scrollbar-thumb:hover {
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #050c08;
+    background: #040d15;
   }
   ::-webkit-scrollbar-thumb {
-    background: #17301d;
+    background: #123049;
     border-radius: 999px;
-    border: 2px solid #050c08;
+    border: 2px solid #040d15;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #22472a;
+    background: #1b4567;
   }
   input[type='range'] {
     accent-color: rgb(var(--lime));
@@ -302,15 +302,15 @@ html.light ::-webkit-scrollbar-thumb:hover {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-lime/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .grid-bg {
-    background-image: linear-gradient(rgba(44, 190, 23, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(44, 190, 23, 0.06) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(184, 229, 248, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184, 229, 248, 0.055) 1px, transparent 1px);
     background-size: 46px 46px;
   }
   .mesh {
     background:
-      radial-gradient(60% 50% at 15% 0%, rgba(44, 190, 23, 0.14), transparent 60%),
-      radial-gradient(50% 45% at 90% 5%, rgba(116, 244, 1, 0.08), transparent 65%),
-      radial-gradient(45% 40% at 50% 100%, rgba(2, 71, 20, 0.4), transparent 60%);
+      radial-gradient(60% 50% at 15% 0%, rgba(111, 190, 226, 0.18), transparent 60%),
+      radial-gradient(50% 45% at 90% 5%, rgba(184, 229, 248, 0.1), transparent 65%),
+      radial-gradient(45% 40% at 50% 100%, rgba(6, 31, 48, 0.55), transparent 60%);
   }
   .spotlight {
     background: radial-gradient(60% 55% at 50% 0%, rgb(var(--lime) / 0.1), transparent 70%);
@@ -350,11 +350,11 @@ html.light ::-webkit-scrollbar-thumb:hover {
   .lime-card {
     background: var(--brand-gradient);
     color: rgb(var(--k1-ink));
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 28px 60px -28px rgba(44, 190, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 28px 60px -28px rgba(6, 31, 48, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
   html.light .lime-card {
-    box-shadow: 0 26px 54px -26px rgba(13, 149, 30, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    box-shadow: 0 26px 54px -26px rgba(6, 31, 48, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.75);
   }
   .media-card {
     @apply relative overflow-hidden rounded-3xl border border-white/10;
@@ -478,17 +478,17 @@ html.light ::-webkit-scrollbar-thumb:hover {
     scroll-snap-align: start;
   }
 
-  /* Business-card language: white field, soft curves, green waves */
+  /* Business-card language: ice-white field, soft curves, navy waves */
   .k1-card-paper {
     position: relative;
     overflow: hidden;
     border-radius: 1.75rem;
-    border: 1px solid rgba(2, 71, 20, 0.12);
+    border: 1px solid rgba(6, 31, 48, 0.12);
     background:
-      radial-gradient(70% 60% at 85% 0%, rgba(116, 244, 1, 0.1), transparent 65%),
+      radial-gradient(70% 60% at 85% 0%, rgba(184, 229, 248, 0.5), transparent 65%),
       linear-gradient(180deg, #ffffff 0%, rgb(var(--k1-paper)) 100%);
     color: rgb(var(--k1-charcoal));
-    box-shadow: 0 26px 60px -34px rgba(2, 71, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    box-shadow: 0 26px 60px -34px rgba(6, 31, 48, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
   .k1-wordmark {
     font-family: 'Space Grotesk', 'Peyda', system-ui, sans-serif;

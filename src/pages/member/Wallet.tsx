@@ -193,7 +193,7 @@ export default function WalletPage() {
                 </Badge>
               </div>
               <div className="mx-auto w-fit rounded-2xl bg-white p-3">
-                {visitToken ? <QRCodeSVG value={visitToken} size={168} bgColor="#ffffff" fgColor="#0B120E" /> : null}
+                {visitToken ? <QRCodeSVG value={visitToken} size={168} bgColor="#ffffff" fgColor="#061F30" /> : null}
               </div>
               <p className="text-center text-[11px] leading-6 text-white/45">
                 {fa

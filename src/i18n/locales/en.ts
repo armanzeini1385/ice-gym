@@ -2,7 +2,7 @@ import type { Dictionary } from './fa';
 
 const en: Dictionary = {
   common: {
-    appName: 'K1 GYM SPORT',
+    appName: 'ICE GYM',
     slogan: 'Your Body. Your Goals. Your AI Coach.',
     save: 'Save',
     saving: 'Saving…',
@@ -179,19 +179,19 @@ const en: Dictionary = {
     quickLinks: 'Quick links'
   },
   landing: {
-    heroBadge: 'Smart Fitness Ecosystem • Keivan Sadra Complex',
+    heroBadge: 'Smart Fitness Ecosystem • ICE GYM',
     heroTitle1: 'Your Body.',
     heroTitle2: 'Your Goals.',
     heroTitle3: 'Your AI Coach.',
     heroDesc:
-      'Personalized training and nutrition, a 24/7 voice coach, professional workout execution and intelligent progress analysis — one unified platform for Keivan members.',
+      'Personalized training and nutrition, a 24/7 voice coach, professional workout execution and intelligent progress analysis — one unified platform for ICE GYM members.',
     ctaStart: 'Start free',
     ctaDemo: 'See live demo',
     statsMembers: 'AI agents',
     statsCoaches: 'Automations',
     statsEquipment: 'Exercises',
     statsYears: 'Separate halls',
-    trusted: 'Built for athletes across Shiraz and Sadra',
+    trusted: 'Built for ICE GYM athletes',
     featuresTitle: 'A whole gym, in your pocket',
     featuresDesc:
       'From AI-generated plans to voice-guided workouts and progress tracking — every module is connected and works with your real data.',
@@ -206,7 +206,7 @@ const en: Dictionary = {
     featureProgress: 'Body Progress',
     featureProgressDesc: 'Weight and measurement charts, private photos and personal records.',
     featureBooking: 'Club Service Booking',
-    featureBookingDesc: 'Book pool, massage, salon, carwash and snow sessions with time and specialist selection.',
+    featureBookingDesc: 'Book pool, sauna, pilates, private training and recovery sessions with time and specialist selection.',
     galleryTitle: 'Spaces that build motivation',
     galleryDesc: 'Two dedicated halls, professional equipment, custom lighting and a functional zone.',
     programsTitle: 'Choose your training path',
@@ -216,21 +216,21 @@ const en: Dictionary = {
     yearly: 'Yearly',
     choosePlan: 'Choose plan',
     popular: 'Most popular',
-    coachesTitle: 'Keivan Coaches',
+    coachesTitle: 'ICE GYM Coaches',
     coachesDesc: 'A professional team specializing in strength, technique and conditioning.',
     contactTitle: 'Find us',
     contactDesc: 'Visit the club or get a free consultation — we are here to help.',
-    address: 'Sadra, Green Land, Shiraz — Keivan Sports Complex',
-    hours: 'Sat–Wed 6 AM – 12 AM • Thursday 6 AM – 12 AM',
-    phone: '0917 339 0032',
-    instagram: '@k1.gym.sport',
+    address: 'ICE GYM address — to be announced',
+    hours: 'Opening hours — to be announced',
+    phone: 'To be announced',
+    instagram: 'To be announced',
     mapCta: 'Open in maps',
-    footerRights: 'All rights reserved — Keivan Sadra Sports Complex.',
+    footerRights: 'All rights reserved — ICE GYM Fitness & CrossFit Club.',
     demoNotice:
       'This is a demo build. All data is stored locally in your browser. Cloud services activate once credentials are configured.',
     aboutTitle: 'More than a gym',
     aboutDesc:
-      'With dedicated halls, a pool, sauna and pro equipment, Keivan Sadra now transforms your training with the K1 GYM SPORT platform.',
+      'With dedicated halls, a pool, sauna and pro equipment, ICE GYM now transforms your training with the ICE GYM platform.',
     services: 'Club services',
     serviceGym: 'Strength & Fitness',
     servicePilates: 'Pilates & Aerobics',
@@ -248,7 +248,7 @@ const en: Dictionary = {
     scroll: 'Scroll to explore'
   },
   auth: {
-    title: 'Sign in to K1 GYM SPORT',
+    title: 'Sign in to ICE GYM',
     subtitle: 'Choose one of the demo accounts to explore the platform.',
     demoAccounts: 'Demo accounts',
     member: 'Athlete',
@@ -755,7 +755,7 @@ const en: Dictionary = {
     today: 'Today'
   },
   community: {
-    title: 'Keivan Community',
+    title: 'ICE GYM Community',
     subtitle: 'Share progress, cheer others on and join challenges.',
     newPost: 'New achievement',
     placeholder: 'What did you accomplish today?',
@@ -898,7 +898,7 @@ const en: Dictionary = {
     clearChat: 'Clear chat',
     chooseAgent: 'Choose agent',
     greet:
-      'Hi! I’m your Keivan AI coach. Ask me about training, nutrition, recovery or progress.',
+      'Hi! I’m your ICE GYM AI coach. Ask me about training, nutrition, recovery or progress.',
     suggest1: 'Build a workout plan for this week',
     suggest2: 'What should I eat today?',
     suggest3: 'Why is my weight not changing?',

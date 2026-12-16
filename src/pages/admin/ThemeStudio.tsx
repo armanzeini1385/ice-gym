@@ -8,20 +8,20 @@ import { BRAND_NAME_FA, BrandLockup, BrandMark, BrandWaves } from '@/components/
 import { cn } from '@/lib/utils';
 
 const PALETTE = [
-  { key: 'neon', fa: 'سبز نئون', en: 'Neon Green', hex: '#74F401', css: '--k1-neon' },
-  { key: 'primary', fa: 'سبز اصلی', en: 'Primary Green', hex: '#2CBE17', css: '--k1-primary' },
-  { key: 'secondary', fa: 'سبز ثانویه', en: 'Secondary Green', hex: '#0D951E', css: '--k1-secondary' },
-  { key: 'deep', fa: 'سبز عمیق', en: 'Deep Green', hex: '#024714', css: '--k1-deep' },
-  { key: 'white', fa: 'سفید', en: 'White', hex: '#FFFFFF', css: '--k1-white' },
-  { key: 'charcoal', fa: 'زغالی', en: 'Charcoal', hex: '#0B120E', css: '--k1-charcoal' },
-  { key: 'gray', fa: 'خاکستری خنثی', en: 'Neutral Gray', hex: '#78867E', css: '--k1-gray' }
+  { key: 'neon', fa: 'یخ روشن', en: 'Ice Glow', hex: '#DAF3FD' },
+  { key: 'primary', fa: 'آبی یخی', en: 'Ice Blue', hex: '#B8E5F8' },
+  { key: 'secondary', fa: 'آبی یخی عمیق', en: 'Deep Ice Blue', hex: '#6FBEE2' },
+  { key: 'deep', fa: 'سرمه‌ای اصلی', en: 'Primary Navy', hex: '#061F30' },
+  { key: 'white', fa: 'سفید', en: 'White', hex: '#FFFFFF' },
+  { key: 'charcoal', fa: 'زغالی', en: 'Charcoal', hex: '#171B20' },
+  { key: 'gray', fa: 'خاکستری خنثی', en: 'Cool Neutral Gray', hex: '#8A98A6' }
 ] as const;
 
 const ICONS = [
   { src: `${import.meta.env.BASE_URL}icons/icon-512.png`, fa: 'آیکون اپلیکیشن', en: 'App icon', size: 72 },
   { src: `${import.meta.env.BASE_URL}icons/icon-maskable-512.png`, fa: 'آیکون ماسک‌پذیر', en: 'Maskable icon', size: 72 },
   { src: `${import.meta.env.BASE_URL}icons/apple-touch-icon.png`, fa: 'آیکون آیفون', en: 'Apple touch', size: 72 },
-  { src: '/favicon-32.png', fa: 'فاوآیکون', en: 'Favicon', size: 32 }
+  { src: `${import.meta.env.BASE_URL}favicon-32.png`, fa: 'فاوآیکون', en: 'Favicon', size: 32 }
 ] as const;
 
 export default function ThemeStudio() {
@@ -46,8 +46,8 @@ export default function ThemeStudio() {
         title={fa ? 'راهنمای رسمی برند' : 'Official brand guide'}
         subtitle={
           fa
-            ? 'لوگو و پالت رنگی K1 GYM SPORT قفل شده‌اند تا در همه پنل‌ها، صفحات عمومی، کارت‌ها و چاپی‌ها یکسان بمانند.'
-            : 'The K1 GYM SPORT logo and palette are locked so every panel, public page, card and print stays consistent.'
+            ? 'لوگو و پالت رنگی ICE GYM قفل شده‌اند تا در همه پنل‌ها، صفحات عمومی، کارت‌ها و چاپی‌ها یکسان بمانند.'
+            : 'The ICE GYM logo and palette are locked so every panel, public page, card and print stays consistent.'
         }
         actions={
           <Badge tone="lime">
@@ -99,14 +99,13 @@ export default function ThemeStudio() {
                 <div className="space-y-0.5 p-2.5">
                   <p className="text-[11px] font-bold text-white">{fa ? swatch.fa : swatch.en}</p>
                   <p dir="ltr" className="text-right font-mono text-[10px] text-white/45">{swatch.hex}</p>
-                  <p dir="ltr" className="text-right font-mono text-[9px] text-white/30">{swatch.css}</p>
                 </div>
               </div>
             ))}
           </div>
           <div className="lime-card rounded-2xl p-4">
             <p className="text-xs font-bold">{fa ? 'گرادیان برند' : 'Brand gradient'}</p>
-            <p dir="ltr" className="mt-1 text-right font-mono text-[10px] opacity-70">#74F401 → #2CBE17 → #0D951E</p>
+            <p dir="ltr" className="mt-1 text-right font-mono text-[10px] opacity-70">#EAF7FC → #B8E5F8 → #6FBEE2</p>
           </div>
         </Card>
 
@@ -115,7 +114,7 @@ export default function ThemeStudio() {
           <div className="grid grid-cols-2 gap-2">
             {(
               [
-                ['dark', <Moon key="d" className="size-4" />, fa ? 'تیره سبز' : 'Green dark'],
+                ['dark', <Moon key="d" className="size-4" />, fa ? 'تیره سرمه‌ای' : 'Navy dark'],
                 ['light', <Sun key="l" className="size-4" />, fa ? 'روشن مستقل' : 'Independent light']
               ] as const
             ).map(([value, icon, label]) => (
@@ -166,11 +165,11 @@ export default function ThemeStudio() {
               </div>
             ))}
           </div>
-          <img src={`${import.meta.env.BASE_URL}brand/k1-share.png`} alt={fa ? 'تصویر اشتراک‌گذاری' : 'Share image'} className="w-full rounded-2xl border border-white/10" loading="lazy" />
+          <img src={`${import.meta.env.BASE_URL}brand/ice-share.png`} alt={fa ? 'تصویر اشتراک‌گذاری' : 'Share image'} className="w-full rounded-2xl border border-white/10" loading="lazy" />
           <div className="k1-card-paper overflow-hidden p-0">
             <div className="px-5 pb-2 pt-5">
               <BrandLockup height={40} tone="paper" />
-              <p className="mt-3 text-[11px] text-brand-deep/70">{fa ? 'زبان کارت ویزیت: زمینه سفید، منحنی‌های نرم و موج سبز' : 'Business-card language: white field, soft curves, green wave'}</p>
+              <p className="mt-3 text-[11px] text-brand-deep/70">{fa ? 'زبان کارت ویزیت: زمینه یخی، منحنی‌های نرم و موج سرمه‌ای' : 'Business-card language: ice field, soft curves, navy wave'}</p>
             </div>
             <BrandWaves height={56} />
           </div>

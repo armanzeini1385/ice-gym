@@ -45,9 +45,8 @@ const vipPackage: VipPackage = {
   nameEn: 'VIP package',
   price: 6_500_000,
   items: [
-    { serviceType: 'carwash', sessions: 4 },
-    { serviceType: 'swimming', sessions: 2 },
-    { serviceType: 'massage', sessions: 1 },
+    { serviceType: 'swimming', sessions: 4 },
+    { serviceType: 'recovery', sessions: 1 },
     { serviceType: 'towel', sessions: 1 }
   ],
   active: true,
@@ -201,14 +200,12 @@ describe('VIP service credits', () => {
     const result = purchaseVip(store, { userId: 'u-1', packageId: 'vip-test', method: 'online', now: NOW });
     expect(result.ok).toBe(true);
     expect(result.payment!.amount).toBe(6_500_000);
-    expect(result.credits).toHaveLength(3);
+    expect(result.credits).toHaveLength(2);
     expect(result.vipPurchase!.expiresAt).toBe(new Date(NOW.getTime() + 90 * 86400000).toISOString());
-    const carwash = result.credits!.find((c) => c.serviceType === 'carwash')!;
     const swimming = result.credits!.find((c) => c.serviceType === 'swimming')!;
-    const massage = result.credits!.find((c) => c.serviceType === 'massage')!;
-    expect(carwash.totalSessions).toBe(4);
-    expect(swimming.totalSessions).toBe(2);
-    expect(massage.totalSessions).toBe(1);
+    const recovery = result.credits!.find((c) => c.serviceType === 'recovery')!;
+    expect(swimming.totalSessions).toBe(4);
+    expect(recovery.totalSessions).toBe(1);
     expect(result.credits!.some((c) => (c.serviceType as string) === 'towel')).toBe(false);
   });
 
@@ -220,7 +217,7 @@ describe('VIP service credits', () => {
     const membershipPurchase = apply(store, 'plan-std-12');
     const membershipBefore = membershipBalance(store, membershipPurchase.membership!.id);
 
-    for (const serviceType of ['carwash', 'swimming', 'massage'] as const) {
+    for (const serviceType of ['swimming', 'recovery'] as const) {
       const result = planConsumption(store, {
         userId: 'u-1',
         serviceType,
@@ -233,11 +230,10 @@ describe('VIP service credits', () => {
       store.walletTransactions.push(result.transaction!);
     }
 
-    expect(creditBalance(store, vip.credits!.find((c) => c.serviceType === 'carwash')!.id)).toBe(3);
-    expect(creditBalance(store, vip.credits!.find((c) => c.serviceType === 'swimming')!.id)).toBe(1);
-    expect(creditBalance(store, vip.credits!.find((c) => c.serviceType === 'massage')!.id)).toBe(0);
+    expect(creditBalance(store, vip.credits!.find((c) => c.serviceType === 'swimming')!.id)).toBe(3);
+    expect(creditBalance(store, vip.credits!.find((c) => c.serviceType === 'recovery')!.id)).toBe(0);
     expect(membershipBalance(store, membershipPurchase.membership!.id)).toBe(membershipBefore);
-    expect(findConsumableCredit(store, 'u-1', 'massage', NOW)).toBeUndefined();
+    expect(findConsumableCredit(store, 'u-1', 'recovery', NOW)).toBeUndefined();
   });
 
   it('refuses to consume an exhausted service credit', () => {
@@ -245,10 +241,10 @@ describe('VIP service credits', () => {
     const vip = purchaseVip(store, { userId: 'u-1', packageId: 'vip-test', method: 'online', now: NOW });
     store.walletCredits.push(...vip.credits!);
     store.walletTransactions.push(...vip.transactions!);
-    const massage = vip.credits!.find((c) => c.serviceType === 'massage')!;
+    const recovery = vip.credits!.find((c) => c.serviceType === 'recovery')!;
     store.walletTransactions.push({
       id: 'wtx-extra',
-      creditId: massage.id,
+      creditId: recovery.id,
       userId: 'u-1',
       delta: -1,
       kind: 'consume',
@@ -259,9 +255,9 @@ describe('VIP service credits', () => {
     });
     const result = planConsumption(store, {
       userId: 'u-1',
-      serviceType: 'massage',
-      serviceId: 'srv-massage',
-      attendanceId: 'att-massage-2',
+      serviceType: 'recovery',
+      serviceId: 'srv-recovery',
+      attendanceId: 'att-recovery-2',
       now: NOW
     });
     expect(result.ok).toBe(false);

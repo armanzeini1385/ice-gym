@@ -4,10 +4,6 @@ import { uid } from '@/lib/utils';
 export const SERVICE_TO_WALLET: Record<string, WalletServiceType> = {
   training: 'public_training',
   pool: 'swimming',
-  snow: 'snow',
-  massage: 'massage',
-  salon: 'salon_package',
-  carwash: 'carwash',
   spa: 'recovery',
   recovery: 'recovery',
   food: 'public_training'

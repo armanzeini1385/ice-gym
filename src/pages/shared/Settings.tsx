@@ -41,7 +41,7 @@ export default function Settings() {
   const exportData = () => {
     const { resetDemo: _r, ...state } = useDatabase.getState() as unknown as Record<string, unknown>;
     downloadFile(
-      `keivan-data-${me.id}-${new Date().toISOString().slice(0, 10)}.json`,
+      `icegym-data-${me.id}-${new Date().toISOString().slice(0, 10)}.json`,
       JSON.stringify({ user: me, exportedAt: new Date().toISOString(), state }, null, 2),
       'application/json'
     );
@@ -190,13 +190,13 @@ export default function Settings() {
               <Info className="size-4 text-white/50" /> {t('settings.about')}
             </p>
             <div className="flex items-center justify-between text-[11px] text-white/45">
-              <span>K1 GYM SPORT</span>
+              <span>ICE GYM</span>
               <span dir="ltr">{t('settings.version')} 1.0.0</span>
             </div>
             <p className="text-[10px] leading-5 text-white/30">
               {fa
-                ? 'مجموعه ورزشی کیوان، شیراز، صدرا — تلفن ۰۹۱۷۳۳۹۰۰۳۲'
-                : 'Keivan Sports Complex, Sadra, Shiraz — +98 917 339 0032'}
+                ? 'باشگاه بدنسازی و کراس‌فیت آیس جیم'
+                : 'ICE GYM Fitness & CrossFit Club'}
             </p>
             <Link to="/" className="inline-block text-[11px] text-lime hover:underline">
               {t('settings.backToSite')} →

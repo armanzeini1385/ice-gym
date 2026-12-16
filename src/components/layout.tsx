@@ -68,7 +68,7 @@ export function roleHome(role: Role | undefined): string {
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link to="/" className="group flex items-center gap-2.5 transition hover:opacity-90" aria-label="K1 GYM SPORT">
+    <Link to="/" className="group flex items-center gap-2.5 transition hover:opacity-90" aria-label="ICE GYM">
       <BrandMark height={compact ? 34 : 40} className="transition group-hover:scale-[1.03]" />
       {!compact ? <BrandWordmark /> : null}
     </Link>
@@ -525,7 +525,7 @@ export function DashboardLayout() {
               >
                 <Menu size={18} />
               </button>
-              <Link to={roleHome(me?.role)} className="shrink-0 lg:hidden" aria-label="K1 GYM SPORT">
+              <Link to={roleHome(me?.role)} className="shrink-0 lg:hidden" aria-label="ICE GYM">
                 <BrandMark height={30} />
               </Link>
               <div className="min-w-0">

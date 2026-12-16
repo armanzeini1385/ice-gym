@@ -136,7 +136,7 @@ export default function Progress() {
       adherencePct(db, me.id, 30)
     );
     const lines = [
-      fa ? 'گزارش ماهانه پیشرفت — K1 GYM SPORT' : 'Monthly progress report — K1 GYM SPORT',
+      fa ? 'گزارش ماهانه پیشرفت — ICE GYM' : 'Monthly progress report — ICE GYM',
       `${fa ? 'تاریخ' : 'Date'}: ${new Intl.DateTimeFormat(fa ? 'fa-IR' : 'en-US', { dateStyle: 'full' }).format(new Date())}`,
       '',
       fa ? report.summaryFa : report.summaryEn,
@@ -148,7 +148,7 @@ export default function Progress() {
       `${fa ? 'جلسات ۳۰ روز' : 'Sessions (30d)'}: ${report.sessionsLast30}`,
       `${fa ? 'پایبندی' : 'Adherence'}: ${report.adherencePct}%`
     ];
-    downloadFile(`keivan-progress-${new Date().toISOString().slice(0, 10)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+    downloadFile(`icegym-progress-${new Date().toISOString().slice(0, 10)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
     toast(t('progress.reportGenerated'), 'success');
   };
 

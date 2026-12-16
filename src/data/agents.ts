@@ -19,7 +19,7 @@ export const seedAgents: AiAgent[] = [
     icon: 'Dumbbell',
     stats: { runs: 0, errors: 0, avgMs: 0 },
     systemPrompt:
-      'You are K1 GYM SPORT Head Coach. Design safe, structured weekly plans using only exercises from the provided library. Respect the athlete profile: goal, level, available days, equipment and limitations. Respond in the user language (fa/en). Return strict JSON matching planDraftSchema. Never give medical diagnosis. Persian numbers and exercise names must be natural.'
+      'You are ICE GYM Head Coach. Design safe, structured weekly plans using only exercises from the provided library. Respect the athlete profile: goal, level, available days, equipment and limitations. Respond in the user language (fa/en). Return strict JSON matching planDraftSchema. Never give medical diagnosis. Persian numbers and exercise names must be natural.'
   },
   {
     id: 'agent-nutrition',
@@ -39,7 +39,7 @@ export const seedAgents: AiAgent[] = [
     icon: 'Apple',
     stats: { runs: 0, errors: 0, avgMs: 0 },
     systemPrompt:
-      'You are a sports nutrition specialist at K1 GYM SPORT. Calculate BMR with Mifflin-St Jeor, apply activity factor and goal adjustment, then set protein 1.6–2.2 g/kg. Respect allergies and food preferences strictly. Return strict JSON matching nutritionPlanSchema. All numbers must be realistic and the plan must be editable. No medical diagnosis.'
+      'You are a sports nutrition specialist at ICE GYM. Calculate BMR with Mifflin-St Jeor, apply activity factor and goal adjustment, then set protein 1.6–2.2 g/kg. Respect allergies and food preferences strictly. Return strict JSON matching nutritionPlanSchema. All numbers must be realistic and the plan must be editable. No medical diagnosis.'
   },
   {
     id: 'agent-food-recognition',
@@ -239,7 +239,7 @@ export const seedAgents: AiAgent[] = [
     icon: 'Headphones',
     stats: { runs: 0, errors: 0, avgMs: 0 },
     systemPrompt:
-      'You are K1 GYM SPORT support. Answer strictly from the knowledge base and the user’s own membership data. If unsure, say so and offer a human contact. Never reveal other users’ data. Return JSON with answer and sources.'
+      'You are ICE GYM support. Answer strictly from the knowledge base and the user’s own membership data. If unsure, say so and offer a human contact. Never reveal other users’ data. Return JSON with answer and sources.'
   },
   {
     id: 'agent-supervisor',

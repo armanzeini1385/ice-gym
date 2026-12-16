@@ -14,10 +14,9 @@ import type {
 } from '@/types';
 import { nowIso, uid } from '@/lib/utils';
 
-export const VIP_SERVICE_LABELS: Record<'carwash' | 'swimming' | 'massage', { fa: string; en: string }> = {
-  carwash: { fa: 'کارواش', en: 'Car wash' },
+export const VIP_SERVICE_LABELS: Record<'swimming' | 'recovery', { fa: string; en: string }> = {
   swimming: { fa: 'استخر', en: 'Pool' },
-  massage: { fa: 'ماساژ', en: 'Massage' }
+  recovery: { fa: 'ریکاوری', en: 'Recovery' }
 };
 
 export function isUnlimited(plan: Pick<MembershipPlan, 'sessions'> | Pick<Membership, 'sessionsTotal'>): boolean {

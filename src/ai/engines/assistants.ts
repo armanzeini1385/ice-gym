@@ -194,8 +194,8 @@ export function supportReply(
     return {
       text:
         lang === 'fa'
-          ? `پاسخ مستقیمی در دانشنامه پیدا نکردم. می‌توانید با شماره ${settings.phone} تماس بگیرید یا سؤالتان را دقیق‌تر بپرسید. آدرس: ${settings.addressFa}`
-          : `I could not find a direct answer in the knowledge base. Call ${settings.phone} or rephrase your question. Address: ${settings.addressEn}`,
+          ? `پاسخ مستقیمی در دانشنامه پیدا نکردم. سؤالتان را دقیق‌تر بپرسید یا از بخش پشتیبانی پنل پیام بدهید. آدرس: ${settings.addressFa}`
+          : `I could not find a direct answer in the knowledge base. Rephrase your question or message support from the panel. Address: ${settings.addressEn}`,
       sources: []
     };
   }

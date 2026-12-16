@@ -436,7 +436,7 @@ export function EmptyState({
   );
 }
 
-const BRAND_TINTS = ['#2CBE17', '#74F401', '#0D951E', '#52D42C', '#A3EE5C', '#1FAF3A'];
+const BRAND_TINTS = ['#B8E5F8', '#6FBEE2', '#DAF3FD', '#8FD8F4', '#9AE2FA', '#5FB3D9'];
 
 /** Deterministic brand-green tint for people and spaces; text on it uses brand ink. */
 export function brandTint(seed: string): string {

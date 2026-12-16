@@ -13,11 +13,7 @@ const CATEGORIES: { value: SpaceCategory; fa: string; en: string }[] = [
   { value: 'functional', fa: 'تمرین عملکردی', en: 'Functional' },
   { value: 'pilates', fa: 'پیلاتس', en: 'Pilates' },
   { value: 'pool', fa: 'استخر', en: 'Pool' },
-  { value: 'snow', fa: 'اتاق برف', en: 'Snow room' },
   { value: 'sauna', fa: 'سونا', en: 'Sauna' },
-  { value: 'massage', fa: 'ماساژ', en: 'Massage' },
-  { value: 'salon', fa: 'سالن زیبایی', en: 'Salon' },
-  { value: 'carwash', fa: 'کارواش', en: 'Carwash' },
   { value: 'recovery', fa: 'ریکاوری', en: 'Recovery' },
   { value: 'cafe', fa: 'کافه', en: 'Cafe' }
 ];

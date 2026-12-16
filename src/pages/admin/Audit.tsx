@@ -89,7 +89,7 @@ export default function AdminAudit() {
       [fa ? 'زمان' : 'Time', fa ? 'کاربر' : 'Actor', fa ? 'رویداد' : 'Action', fa ? 'موجودیت' : 'Entity', fa ? 'جزئیات' : 'Detail'],
       ...logs.map((log) => [log.at, actorName(log.actorId), log.action, log.entity, log.detail])
     ];
-    downloadFile(`keivan-audit-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows), 'text/csv');
+    downloadFile(`icegym-audit-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows), 'text/csv');
     toast(fa ? 'گزارش رویدادها دانلود شد' : 'Audit log downloaded', 'success');
   };
 

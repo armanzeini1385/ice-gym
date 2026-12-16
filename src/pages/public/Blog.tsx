@@ -42,7 +42,7 @@ export default function Blog() {
       <main className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-2 text-xs font-medium text-lime/80">{fa ? 'مجله K1 GYM SPORT' : 'K1 GYM SPORT Journal'}</div>
+            <div className="mb-2 text-xs font-medium text-lime/80">{fa ? 'مجله ICE GYM' : 'ICE GYM Journal'}</div>
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">{fa ? 'دانش، نه شعار' : 'Knowledge, not slogans'}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-white/50">
               {fa

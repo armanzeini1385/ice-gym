@@ -1,19 +1,20 @@
 import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
-export const BRAND_NAME = 'K1 GYM SPORT';
-export const BRAND_NAME_FA = 'باشگاه ورزشی کیوان صدرا';
-export const MARK_RATIO = 905 / 1140;
+export const BRAND_NAME = 'ICE GYM';
+export const BRAND_NAME_FA = 'باشگاه بدنسازی و کراس‌فیت آیس جیم';
+export const BRAND_TAGLINE_FA = 'آیس جیم';
+export const MARK_RATIO = 1038 / 195;
 
 const MARK_SOURCES = [96, 192, 384, 768] as const;
 
 function srcSet(ext: 'webp' | 'png') {
-  return MARK_SOURCES.map((h) => `${import.meta.env.BASE_URL}brand/k1-mark-${h}.${ext} ${Math.round(h * MARK_RATIO)}w`).join(', ');
+  return MARK_SOURCES.map((h) => `${import.meta.env.BASE_URL}brand/ice-logo-${h}.${ext} ${Math.round(h * MARK_RATIO)}w`).join(', ');
 }
 
-/** The official K mark, rendered from the supplied logo file at its native aspect ratio. */
+/** The official ICE GYM logo, rendered from the supplied logo file at its native aspect ratio. */
 export function BrandMark({
-  height = 40,
+  height = 36,
   className,
   alt = BRAND_NAME,
   glow = false
@@ -29,7 +30,7 @@ export function BrandMark({
     <picture className="contents">
       <source type="image/webp" srcSet={srcSet('webp')} sizes={sizes} />
       <img
-        src={`${import.meta.env.BASE_URL}brand/${height > 120 ? 'k1-mark-384' : 'k1-mark-192'}.png`}
+        src={`${import.meta.env.BASE_URL}brand/${height > 120 ? 'ice-logo-384' : 'ice-logo-192'}.png`}
         srcSet={srcSet('png')}
         sizes={sizes}
         width={width}
@@ -37,7 +38,7 @@ export function BrandMark({
         alt={alt}
         draggable={false}
         decoding="async"
-        className={cn('shrink-0 select-none object-contain', glow && 'drop-shadow-[0_0_14px_rgba(116,244,1,0.35)]', className)}
+        className={cn('shrink-0 select-none object-contain', glow && 'drop-shadow-[0_0_14px_rgba(184,229,248,0.4)]', className)}
         style={{ width, height }}
       />
     </picture>
@@ -47,12 +48,12 @@ export function BrandMark({
 export function BrandWordmark({ className, subtitle = true, tone = 'theme' }: { className?: string; subtitle?: boolean; tone?: 'theme' | 'paper' }) {
   return (
     <span className={cn('flex flex-col leading-none', className)}>
-      <span className={cn('k1-wordmark whitespace-nowrap text-[13px]', tone === 'paper' ? 'text-brand-charcoal' : 'text-white')}>
-        K1{' '}<span className={tone === 'paper' ? 'text-brand-secondary' : 'text-lime'}>GYM</span>{' '}SPORT
+      <span className={cn('whitespace-nowrap text-[13px] font-extrabold tracking-tight', tone === 'paper' ? 'text-brand-charcoal' : 'text-white')}>
+        {BRAND_TAGLINE_FA}
       </span>
       {subtitle ? (
         <span className={cn('mt-1 whitespace-nowrap text-[9.5px] font-semibold', tone === 'paper' ? 'text-brand-deep/70' : 'text-white/45')}>
-          {BRAND_NAME_FA}
+          {tone === 'paper' ? BRAND_NAME : 'بدنسازی · کراس‌فیت · استخر'}
         </span>
       ) : null}
     </span>
@@ -60,7 +61,7 @@ export function BrandWordmark({ className, subtitle = true, tone = 'theme' }: { 
 }
 
 export function BrandLockup({
-  height = 40,
+  height = 36,
   compact = false,
   subtitle = true,
   tone = 'theme',
@@ -80,7 +81,7 @@ export function BrandLockup({
   );
 }
 
-/** Curved green waves from the business card; purely decorative. */
+/** Curved ice waves from the brand card; purely decorative. */
 export function BrandWaves({ className, height = 72 }: { className?: string; height?: number }) {
   const id = useId().replace(/:/g, '');
   return (
@@ -93,13 +94,13 @@ export function BrandWaves({ className, height = 72 }: { className?: string; hei
     >
       <defs>
         <linearGradient id={`${id}-a`} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#2CBE17" />
-          <stop offset="1" stopColor="#74F401" />
+          <stop offset="0" stopColor="#B8E5F8" />
+          <stop offset="1" stopColor="#EAF7FC" />
         </linearGradient>
         <linearGradient id={`${id}-b`} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#024714" />
-          <stop offset="0.55" stopColor="#0D951E" />
-          <stop offset="1" stopColor="#2CBE17" />
+          <stop offset="0" stopColor="#061F30" />
+          <stop offset="0.55" stopColor="#0B4E74" />
+          <stop offset="1" stopColor="#6FBEE2" />
         </linearGradient>
       </defs>
       <path d="M0 52 C 260 -8 470 120 770 58 C 960 18 1090 8 1200 26 L1200 140 L0 140 Z" fill={`url(#${id}-a)`} opacity="0.5" />
@@ -111,11 +112,9 @@ export function BrandWaves({ className, height = 72 }: { className?: string; hei
 export function BrandSplash({ label }: { label?: string }) {
   return (
     <div role="status" aria-label={label ?? BRAND_NAME} className="mesh flex min-h-screen flex-col items-center justify-center gap-4 bg-ink-900">
-      <BrandMark height={96} glow className="animate-pulse" />
-      <span className="k1-wordmark text-sm text-white">
-        K1{' '}<span className="text-lime">GYM</span>{' '}SPORT
-      </span>
-      <span className="text-[11px] text-white/45">{label ?? BRAND_NAME_FA}</span>
+      <BrandMark height={64} glow className="animate-pulse" />
+      <span className="text-sm font-extrabold">{BRAND_TAGLINE_FA}</span>
+      <span className="text-[11px] text-white/45">{label ?? 'بدنسازی · کراس‌فیت · استخر'}</span>
     </div>
   );
 }

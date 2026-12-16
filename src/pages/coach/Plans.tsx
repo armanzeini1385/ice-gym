@@ -201,7 +201,7 @@ export default function CoachPlans() {
       '',
       ...(fa ? report.recommendationsFa : report.recommendationsEn).map((r) => `- ${r}`)
     ];
-    downloadFile(`keivan-report-${clientId}-${new Date().toISOString().slice(0, 10)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+    downloadFile(`icegym-report-${clientId}-${new Date().toISOString().slice(0, 10)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
     toast(t('progress.reportGenerated'), 'success');
   };
 

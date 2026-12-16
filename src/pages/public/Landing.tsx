@@ -31,6 +31,7 @@ import { Badge, Button, brandTint } from '@/components/ui';
 import { seedMembershipPlans } from '@/data/catalog';
 import { useDatabase } from '@/stores/database';
 import { formatNumber, formatPriceToman } from '@/lib/format';
+import { ILLUSTRATIVE_EN, ILLUSTRATIVE_FA, isIllustrativeSpace } from '@/lib/illustrative';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,7 +59,7 @@ export default function Landing() {
     .filter((s) => s.active)
     .sort((a, b) => a.order - b.order)
     .slice(0, 6)
-    .map((s) => ({ src: s.images[0] ?? `${import.meta.env.BASE_URL}images/hero-elliptical.png`, fa: s.nameFa, en: s.nameEn, slug: s.slug }));
+    .map((s) => ({ src: s.images[0] ?? `${import.meta.env.BASE_URL}images/hero-elliptical.png`, fa: s.nameFa, en: s.nameEn, slug: s.slug, illustrative: isIllustrativeSpace(s.slug) }));
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -206,29 +207,29 @@ export default function Landing() {
             <div className="media-card col-span-2 aspect-[16/11] sm:aspect-[16/9] lg:aspect-[16/10.5]">
               <img
                 src={`${import.meta.env.BASE_URL}images/floor-wide.png`}
-                alt={fa ? 'سالن اصلی باشگاه کیوان صدرا' : 'Main training floor at Keivan Sadra'}
+                alt={fa ? 'سالن اصلی باشگاه آیس جیم' : 'Main training floor at ICE GYM'}
                 className="absolute inset-0 size-full object-cover"
                 fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/25 to-scrim/5" />
               <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-on-scrim/20 bg-scrim/55 px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-lime-vivid backdrop-blur">
-                  <Sparkles size={12} /> K1 GYM SPORT
+                  <Sparkles size={12} /> ICE GYM
                 </span>
                 <span className="rounded-full border border-on-scrim/15 bg-scrim/55 px-2.5 py-1 text-[10px] text-on-scrim/70 backdrop-blur">
-                  {fa ? '۰۶:۰۰ تا ۲۴:۰۰' : '06:00 – 24:00'}
+                  {fa ? db.settings.hoursFa : db.settings.hoursEn}
                 </span>
               </div>
               <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 text-on-scrim">
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.22em] text-lime-vivid/90">SHIRAZ · SADRA</p>
+                  <p className="text-[10px] font-semibold tracking-[0.22em] text-lime-vivid/90">{fa ? 'آیس جیم · بدنسازی و کراس‌فیت' : 'ICE GYM · FITNESS & CROSSFIT'}</p>
                   <p className="mt-1.5 text-lg font-extrabold leading-tight sm:text-xl">
-                    {fa ? 'مجموعه ورزشی کیوان صدرا' : 'Keivan Sadra Sports Complex'}
+                    {fa ? 'باشگاه بدنسازی و کراس‌فیت آیس جیم' : 'ICE GYM Fitness & CrossFit Club'}
                   </p>
-                  <p className="mt-1 text-[11px] text-on-scrim/55">{fa ? 'شیراز، صدرا، گرین لند' : 'Sadra, Green Land, Shiraz'}</p>
+                  <p className="mt-1 text-[11px] text-on-scrim/55">{fa ? db.settings.addressFa : db.settings.addressEn}</p>
                 </div>
                 <div className="rounded-2xl border border-on-scrim/15 bg-scrim/60 px-3.5 py-2 text-center backdrop-blur">
-                  <p className="display-num text-2xl font-extrabold text-lime-vivid">{formatNumber(12, lang)}</p>
+                  <p className="display-num text-2xl font-extrabold text-lime-vivid">{formatNumber(db.spaces.filter((s) => s.active).length, lang)}</p>
                   <p className="text-[9px] text-on-scrim/50">{fa ? 'فضا' : 'spaces'}</p>
                 </div>
               </div>
@@ -331,11 +332,11 @@ export default function Landing() {
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-extrabold sm:text-3xl">{fa ? 'دوازده فضا، یک باشگاه' : 'Twelve spaces, one club'}</h2>
+              <h2 className="text-2xl font-extrabold sm:text-3xl">{fa ? 'هشت فضا، یک باشگاه' : 'Eight spaces, one club'}</h2>
               <p className="mt-2 max-w-xl text-sm text-white/45">
                 {fa
-                  ? 'از سالن بدنسازی و استخر تا اتاق برف، سالن زیبایی، کارواش و کافه — همه با رزرو یکپارچه و کنترل ظرفیت واقعی.'
-                  : 'From gym and pool to snow room, salon, carwash and café — all with unified booking and real capacity control.'}
+                  ? 'از سالن بدنسازی و فضای تمرین عملکردی تا استخر، سونا، پیلاتس، ریکاوری و کافه — همه با رزرو یکپارچه و کنترل ظرفیت واقعی.'
+                  : 'From the gym and functional zone to pool, sauna, pilates, recovery and café — all with unified booking and real capacity control.'}
               </p>
             </div>
             <Link to="/spaces">
@@ -359,6 +360,11 @@ export default function Landing() {
                   className="h-56 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-64"
                   loading="lazy"
                 />
+                {item.illustrative ? (
+                  <span className="absolute end-3 top-3 rounded-full border border-on-scrim/20 bg-scrim/60 px-2.5 py-1 text-[9px] text-on-scrim/70 backdrop-blur">
+                    {fa ? ILLUSTRATIVE_FA : ILLUSTRATIVE_EN}
+                  </span>
+                ) : null}
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-scrim to-transparent px-4 pb-3 pt-12 text-xs font-semibold text-on-scrim/85">
                   {fa ? item.fa : item.en}
                 </span>
@@ -451,14 +457,14 @@ export default function Landing() {
             </div>
             <div className="space-y-4 p-5">
               {[
-                { icon: MapPin, label: fa ? db.settings.addressFa : db.settings.addressEn, href: db.settings.mapUrl },
-                { icon: Phone, label: fa ? '۰۹۱۷۳۳۹۰۰۳۲' : '+98 917 339 0032', href: 'tel:+989173390032' },
-                { icon: Instagram, label: db.settings.instagram, href: `https://instagram.com/${db.settings.instagram}` }
+                { icon: MapPin, label: fa ? db.settings.addressFa : db.settings.addressEn, href: db.settings.mapUrl || undefined },
+                ...(db.settings.phone ? [{ icon: Phone, label: db.settings.phone, href: `tel:${db.settings.phone}` }] : []),
+                ...(db.settings.instagram ? [{ icon: Instagram, label: `@${db.settings.instagram}`, href: `https://instagram.com/${db.settings.instagram}` }] : [])
               ].map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  target="_blank"
+                  target={item.href?.startsWith('http') ? '_blank' : undefined}
                   rel="noreferrer"
                   className="flex items-center gap-3 text-xs text-white/65 transition hover:text-white"
                 >
@@ -472,7 +478,7 @@ export default function Landing() {
               </div>
               <div className="flex flex-col items-center gap-3 rounded-2xl border border-lime/20 bg-lime/[0.04] p-4 sm:flex-row">
                 <div className="rounded-xl bg-white p-2">
-                  <QRCodeSVG value={`${window.location.origin}/q/treadmill`} size={78} bgColor="#ffffff" fgColor="#0B120E" />
+                  <QRCodeSVG value={`${window.location.origin}/q/treadmill`} size={78} bgColor="#ffffff" fgColor="#061F30" />
                 </div>
                 <div className="text-center sm:text-start">
                   <p className="text-xs font-bold">{fa ? 'راهنمای QR تجهیزات' : 'QR equipment guide'}</p>
@@ -484,11 +490,13 @@ export default function Landing() {
                   </Link>
                 </div>
               </div>
-              <a href={db.settings.mapUrl} target="_blank" rel="noreferrer">
-                <Button className="w-full" variant="outline">
-                  <MapPin size={15} /> {t('landing.mapCta')}
-                </Button>
-              </a>
+              {db.settings.mapUrl ? (
+                <a href={db.settings.mapUrl} target="_blank" rel="noreferrer">
+                  <Button className="w-full" variant="outline">
+                    <MapPin size={15} /> {t('landing.mapCta')}
+                  </Button>
+                </a>
+              ) : null}
             </div>
           </div>
         </div>
@@ -504,7 +512,7 @@ export default function Landing() {
               <Button size="lg">{t('landing.ctaStart')} <ArrowLeft size={16} /></Button>
             </Link>
             <Link to="/blog">
-              <Button size="lg" variant="outline">{fa ? 'خواندن مجله K1 GYM SPORT' : 'Read the Keivan journal'}</Button>
+              <Button size="lg" variant="outline">{fa ? 'خواندن مجله ICE GYM' : 'Read the ICE GYM journal'}</Button>
             </Link>
           </div>
           <p className="mt-6 text-[10px] text-white/30">{t('landing.demoNotice')}</p>

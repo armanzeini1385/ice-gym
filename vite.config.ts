@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const PAGES_BASE = '/k1-gym-sport/';
+const PAGES_BASE = '/ice-gym/';
 
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? PAGES_BASE : '/',
@@ -12,11 +12,11 @@ export default defineConfig(({ command }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'favicon-32.png', 'icons/*.png', 'brand/*', 'images/*.png'],
       manifest: {
-        name: 'K1 GYM SPORT — باشگاه ورزشی کیوان صدرا',
-        short_name: 'K1 GYM SPORT',
-        description: 'K1 GYM SPORT — باشگاه، استخر، مربی هوشمند و رزرو خدمات در مجموعه ورزشی کیوان صدرا',
-        theme_color: '#0B120E',
-        background_color: '#0B120E',
+        name: 'ICE GYM — باشگاه بدنسازی و کراس‌فیت آیس جیم',
+        short_name: 'ICE GYM',
+        description: 'ICE GYM — باشگاه بدنسازی، کراس‌فیت، استخر، سونا، مربی هوشمند و رزرو آنلاین خدمات در باشگاه آیس جیم',
+        theme_color: '#061F30',
+        background_color: '#061F30',
         display: 'standalone',
         dir: 'rtl',
         lang: 'fa',

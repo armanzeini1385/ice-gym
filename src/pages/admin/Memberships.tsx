@@ -726,7 +726,7 @@ export default function AdminMemberships() {
               </label>
             </div>
             <div className="grid gap-2 sm:grid-cols-3">
-              {(['carwash', 'swimming', 'massage'] as const).map((service) => {
+              {(['swimming', 'recovery'] as const).map((service) => {
                 const item = vipDraft.items.find((i) => i.serviceType === service);
                 return (
                   <Field key={service} label={fa ? VIP_SERVICE_LABELS[service].fa : VIP_SERVICE_LABELS[service].en}>

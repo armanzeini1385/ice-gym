@@ -1,9 +1,9 @@
 {
-  "name": "keivan-fitness",
+  "name": "ice-gym",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "KEIVAN FITNESS — AI-powered smart fitness ecosystem for Keivan Sadra Sports Complex, Shiraz",
+  "description": "ICE GYM — AI-powered smart fitness ecosystem for ICE GYM Fitness & CrossFit Club",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "tsc -b && vite build",

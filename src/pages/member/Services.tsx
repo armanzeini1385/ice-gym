@@ -12,10 +12,6 @@ const CATS: { key: 'all' | ServiceCategory; fa: string; en: string }[] = [
   { key: 'all', fa: 'همه', en: 'All' },
   { key: 'training', fa: 'تمرین', en: 'Training' },
   { key: 'pool', fa: 'استخر', en: 'Pool' },
-  { key: 'snow', fa: 'اتاق برف', en: 'Snow' },
-  { key: 'massage', fa: 'ماساژ', en: 'Massage' },
-  { key: 'salon', fa: 'آرایشگاه', en: 'Salon' },
-  { key: 'carwash', fa: 'کارواش', en: 'Carwash' },
   { key: 'spa', fa: 'آب‌درمانی', en: 'Spa' },
   { key: 'recovery', fa: 'ریکاوری', en: 'Recovery' }
 ];

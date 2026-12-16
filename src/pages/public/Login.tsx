@@ -94,10 +94,10 @@ export default function Login() {
 
       <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative hidden overflow-hidden rounded-[2rem] border border-white/10 lg:block">
-          <img src={`${import.meta.env.BASE_URL}images/functional-zone.png`} alt="Keivan functional zone" className="h-[560px] w-full object-cover" />
+          <img src={`${import.meta.env.BASE_URL}images/functional-zone.png`} alt="ICE GYM functional zone" className="h-[560px] w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/40 to-transparent" />
           <div className="absolute inset-x-6 bottom-6 text-on-scrim">
-            <Badge tone="lime"><Sparkles size={12} /> K1 GYM SPORT</Badge>
+            <Badge tone="lime"><Sparkles size={12} /> ICE GYM</Badge>
             <h2 className="mt-3 text-2xl font-extrabold leading-snug text-on-scrim">
               {lang === 'fa' ? 'تمام اکوسیستم تمرین شما، در یک پلتفرم.' : 'Your entire training ecosystem, in one platform.'}
             </h2>

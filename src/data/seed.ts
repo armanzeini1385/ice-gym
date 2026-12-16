@@ -70,28 +70,25 @@ const wi = weekIndex(new Date());
 /* ----------------------------- Users ----------------------------- */
 
 export const seedUsers: User[] = [
-  { id: 'u-admin', nameFa: 'آرمان کیوان', nameEn: 'Arman Keivan', email: 'admin@keivan.fit', phone: '09173390032', role: 'admin', joinedAt: iso(daysAgo(720), 9), status: 'active', employeeTitleFa: 'مدیر مجموعه', employeeTitleEn: 'Club director' },
-  { id: 'u-manager', nameFa: 'سارا احمدی', nameEn: 'Sara Ahmadi', email: 'manager@keivan.fit', phone: '09173390033', role: 'manager', joinedAt: iso(daysAgo(600), 9), status: 'active', employeeTitleFa: 'مدیر باشگاه', employeeTitleEn: 'Club manager' },
-  { id: 'u-coach-1', nameFa: 'رضا مرادی', nameEn: 'Reza Moradi', email: 'reza@keivan.fit', phone: '09171234501', role: 'coach', joinedAt: iso(daysAgo(500), 9), status: 'active', employeeTitleFa: 'مربی بدنسازی', employeeTitleEn: 'Strength coach' },
-  { id: 'u-coach-2', nameFa: 'نگار کریمی', nameEn: 'Negar Karimi', email: 'negar@keivan.fit', phone: '09171234502', role: 'coach', joinedAt: iso(daysAgo(420), 9), status: 'active', employeeTitleFa: 'مربی پیلاتس و فیتنس', employeeTitleEn: 'Pilates & fitness coach' },
-  { id: 'u-nutrition', nameFa: 'مینا رستمی', nameEn: 'Mina Rostami', email: 'mina@keivan.fit', phone: '09171234503', role: 'nutritionist', joinedAt: iso(daysAgo(300), 9), status: 'active', employeeTitleFa: 'متخصص تغذیه', employeeTitleEn: 'Nutrition specialist' },
-  { id: 'u-reception', nameFa: 'حسین نیکو', nameEn: 'Hossein Niko', email: 'reception@keivan.fit', phone: '09171234504', role: 'receptionist', joinedAt: iso(daysAgo(200), 9), status: 'active', employeeTitleFa: 'پذیرش', employeeTitleEn: 'Receptionist' },
-  { id: 'u-super', nameFa: 'کیوان صدرا', nameEn: 'Keivan Sadra', email: 'super@keivan.fit', phone: '09173390032', role: 'super_admin', joinedAt: iso(daysAgo(900), 9), status: 'active', employeeTitleFa: 'مدیر ارشد', employeeTitleEn: 'Super admin' },
-  { id: 'u-chef', nameFa: 'بابک آشوری', nameEn: 'Babak Ashouri', email: 'chef@keivan.fit', phone: '09171234505', role: 'chef', joinedAt: iso(daysAgo(150), 9), status: 'active', employeeTitleFa: 'سرآشپز', employeeTitleEn: 'Head chef' },
-  { id: 'u-specialist-1', nameFa: 'نوید سلطانی', nameEn: 'Navid Soltani', email: 'navid@keivan.fit', phone: '09171234506', role: 'specialist', joinedAt: iso(daysAgo(400), 9), status: 'active', employeeTitleFa: 'مربی شنا', employeeTitleEn: 'Swim coach' },
-  { id: 'u-specialist-2', nameFa: 'مهسا ابراهیمی', nameEn: 'Mahsa Ebrahimi', email: 'mahsa@keivan.fit', phone: '09171234507', role: 'specialist', joinedAt: iso(daysAgo(380), 9), status: 'active', employeeTitleFa: 'ماساژدرمانگر', employeeTitleEn: 'Massage therapist' },
-  { id: 'u-specialist-3', nameFa: 'امید رادمنش', nameEn: 'Omid Radmanesh', email: 'omid@keivan.fit', phone: '09171234508', role: 'specialist', joinedAt: iso(daysAgo(350), 9), status: 'active', employeeTitleFa: 'آرایشگر', employeeTitleEn: 'Barber' },
-  { id: 'u-specialist-4', nameFa: 'سهند نیک‌پور', nameEn: 'Sahand Nikpour', email: 'sahand@keivan.fit', phone: '09171234509', role: 'specialist', joinedAt: iso(daysAgo(320), 9), status: 'active', employeeTitleFa: 'متخصص کرایوتراپی', employeeTitleEn: 'Cryotherapy specialist' },
-  { id: 'u-member-1', nameFa: 'آرش کیانی', nameEn: 'Arash Kiani', email: 'arash@keivan.fit', phone: '09170123456', role: 'member', joinedAt: iso(daysAgo(240), 10), status: 'active', coachId: 'u-coach-1' },
-  { id: 'u-member-2', nameFa: 'سحر موسوی', nameEn: 'Sahar Mousavi', email: 'sahar@keivan.fit', phone: '09170234567', role: 'member', joinedAt: iso(daysAgo(180), 10), status: 'active', coachId: 'u-coach-2' },
-  { id: 'u-member-3', nameFa: 'پویا صادقی', nameEn: 'Pouya Sadeghi', email: 'pouya@keivan.fit', phone: '09170345678', role: 'member', joinedAt: iso(daysAgo(150), 10), status: 'active', coachId: 'u-coach-1' },
-  { id: 'u-member-4', nameFa: 'مریم رحیمی', nameEn: 'Maryam Rahimi', email: 'maryam@keivan.fit', phone: '09170456789', role: 'member', joinedAt: iso(daysAgo(320), 10), status: 'active', coachId: 'u-coach-2' },
-  { id: 'u-member-5', nameFa: 'امیر توکلی', nameEn: 'Amir Tavakoli', email: 'amir@keivan.fit', phone: '09170567890', role: 'member', joinedAt: iso(daysAgo(95), 10), status: 'active', coachId: 'u-coach-1' },
-  { id: 'u-member-6', nameFa: 'الهام شریفی', nameEn: 'Elham Sharifi', email: 'elham@keivan.fit', phone: '09170678901', role: 'member', joinedAt: iso(daysAgo(140), 10), status: 'active', coachId: 'u-coach-2' },
-  { id: 'u-member-7', nameFa: 'بهنام قاسمی', nameEn: 'Behnam Ghasemi', email: 'behnam@keivan.fit', phone: '09170789012', role: 'member', joinedAt: iso(daysAgo(210), 10), status: 'active', coachId: 'u-coach-1' },
-  { id: 'u-member-8', nameFa: 'نیلوفر امینی', nameEn: 'Niloofar Amini', email: 'niloofar@keivan.fit', phone: '09170890123', role: 'member', joinedAt: iso(daysAgo(60), 10), status: 'active', coachId: 'u-coach-2' },
-  { id: 'u-member-9', nameFa: 'کیانوش رضایی', nameEn: 'Kianoush Rezaei', email: 'kianoush@keivan.fit', phone: '09170901234', role: 'member', joinedAt: iso(daysAgo(300), 10), status: 'inactive', coachId: 'u-coach-1' },
-  { id: 'u-member-10', nameFa: 'پریسا نادری', nameEn: 'Parisa Naderi', email: 'parisa@keivan.fit', phone: '09171012345', role: 'member', joinedAt: iso(daysAgo(120), 10), status: 'active', coachId: 'u-coach-2' }
+  { id: 'u-admin', nameFa: 'آرمان راد', nameEn: 'Arman Rad', email: 'admin@icegym.fit', phone: '09170000000', role: 'admin', joinedAt: iso(daysAgo(720), 9), status: 'active', employeeTitleFa: 'مدیر مجموعه', employeeTitleEn: 'Club director' },
+  { id: 'u-manager', nameFa: 'سارا احمدی', nameEn: 'Sara Ahmadi', email: 'manager@icegym.fit', phone: '09171234507', role: 'manager', joinedAt: iso(daysAgo(600), 9), status: 'active', employeeTitleFa: 'مدیر باشگاه', employeeTitleEn: 'Club manager' },
+  { id: 'u-coach-1', nameFa: 'رضا مرادی', nameEn: 'Reza Moradi', email: 'reza@icegym.fit', phone: '09171234501', role: 'coach', joinedAt: iso(daysAgo(500), 9), status: 'active', employeeTitleFa: 'مربی بدنسازی', employeeTitleEn: 'Strength coach' },
+  { id: 'u-coach-2', nameFa: 'نگار کریمی', nameEn: 'Negar Karimi', email: 'negar@icegym.fit', phone: '09171234502', role: 'coach', joinedAt: iso(daysAgo(420), 9), status: 'active', employeeTitleFa: 'مربی پیلاتس و فیتنس', employeeTitleEn: 'Pilates & fitness coach' },
+  { id: 'u-nutrition', nameFa: 'مینا رستمی', nameEn: 'Mina Rostami', email: 'mina@icegym.fit', phone: '09171234503', role: 'nutritionist', joinedAt: iso(daysAgo(300), 9), status: 'active', employeeTitleFa: 'متخصص تغذیه', employeeTitleEn: 'Nutrition specialist' },
+  { id: 'u-reception', nameFa: 'حسین نیکو', nameEn: 'Hossein Niko', email: 'reception@icegym.fit', phone: '09171234504', role: 'receptionist', joinedAt: iso(daysAgo(200), 9), status: 'active', employeeTitleFa: 'پذیرش', employeeTitleEn: 'Receptionist' },
+  { id: 'u-super', nameFa: 'مدیر آیس جیم', nameEn: 'ICE GYM Admin', email: 'super@icegym.fit', phone: '09170000000', role: 'super_admin', joinedAt: iso(daysAgo(900), 9), status: 'active', employeeTitleFa: 'مدیر ارشد', employeeTitleEn: 'Super admin' },
+  { id: 'u-chef', nameFa: 'بابک آشوری', nameEn: 'Babak Ashouri', email: 'chef@icegym.fit', phone: '09171234505', role: 'chef', joinedAt: iso(daysAgo(150), 9), status: 'active', employeeTitleFa: 'سرآشپز', employeeTitleEn: 'Head chef' },
+  { id: 'u-specialist-1', nameFa: 'نوید سلطانی', nameEn: 'Navid Soltani', email: 'navid@icegym.fit', phone: '09171234506', role: 'specialist', joinedAt: iso(daysAgo(400), 9), status: 'active', employeeTitleFa: 'مربی شنا', employeeTitleEn: 'Swim coach' },
+  { id: 'u-member-1', nameFa: 'آرش کیانی', nameEn: 'Arash Kiani', email: 'arash@icegym.fit', phone: '09170123456', role: 'member', joinedAt: iso(daysAgo(240), 10), status: 'active', coachId: 'u-coach-1' },
+  { id: 'u-member-2', nameFa: 'سحر موسوی', nameEn: 'Sahar Mousavi', email: 'sahar@icegym.fit', phone: '09170234567', role: 'member', joinedAt: iso(daysAgo(180), 10), status: 'active', coachId: 'u-coach-2' },
+  { id: 'u-member-3', nameFa: 'پویا صادقی', nameEn: 'Pouya Sadeghi', email: 'pouya@icegym.fit', phone: '09170345678', role: 'member', joinedAt: iso(daysAgo(150), 10), status: 'active', coachId: 'u-coach-1' },
+  { id: 'u-member-4', nameFa: 'مریم رحیمی', nameEn: 'Maryam Rahimi', email: 'maryam@icegym.fit', phone: '09170456789', role: 'member', joinedAt: iso(daysAgo(320), 10), status: 'active', coachId: 'u-coach-2' },
+  { id: 'u-member-5', nameFa: 'امیر توکلی', nameEn: 'Amir Tavakoli', email: 'amir@icegym.fit', phone: '09170567890', role: 'member', joinedAt: iso(daysAgo(95), 10), status: 'active', coachId: 'u-coach-1' },
+  { id: 'u-member-6', nameFa: 'الهام شریفی', nameEn: 'Elham Sharifi', email: 'elham@icegym.fit', phone: '09170678901', role: 'member', joinedAt: iso(daysAgo(140), 10), status: 'active', coachId: 'u-coach-2' },
+  { id: 'u-member-7', nameFa: 'بهنام قاسمی', nameEn: 'Behnam Ghasemi', email: 'behnam@icegym.fit', phone: '09170789012', role: 'member', joinedAt: iso(daysAgo(210), 10), status: 'active', coachId: 'u-coach-1' },
+  { id: 'u-member-8', nameFa: 'نیلوفر امینی', nameEn: 'Niloofar Amini', email: 'niloofar@icegym.fit', phone: '09170890123', role: 'member', joinedAt: iso(daysAgo(60), 10), status: 'active', coachId: 'u-coach-2' },
+  { id: 'u-member-9', nameFa: 'کیانوش رضایی', nameEn: 'Kianoush Rezaei', email: 'kianoush@icegym.fit', phone: '09170901234', role: 'member', joinedAt: iso(daysAgo(300), 10), status: 'inactive', coachId: 'u-coach-1' },
+  { id: 'u-member-10', nameFa: 'پریسا نادری', nameEn: 'Parisa Naderi', email: 'parisa@icegym.fit', phone: '09171012345', role: 'member', joinedAt: iso(daysAgo(120), 10), status: 'active', coachId: 'u-coach-2' }
 ];
 
 const memberIds = seedUsers.filter((u) => u.role === 'member').map((u) => u.id);
@@ -214,14 +211,13 @@ export const seedMembershipTransactions: MembershipTransaction[] = seedMembershi
 
 export const seedVipPackages: VipPackage[] = [
   {
-    id: 'vip-keivan',
-    nameFa: 'پکیج خدمات VIP کیوان',
-    nameEn: 'Keivan VIP Services Package',
+    id: 'vip-ice',
+    nameFa: 'پکیج خدمات VIP آیس جیم',
+    nameEn: 'ICE GYM VIP Services Package',
     price: 6500000,
     items: [
-      { serviceType: 'carwash', sessions: 4 },
-      { serviceType: 'swimming', sessions: 2 },
-      { serviceType: 'massage', sessions: 1 },
+      { serviceType: 'swimming', sessions: 4 },
+      { serviceType: 'recovery', sessions: 4 },
       { serviceType: 'towel', sessions: 1 }
     ],
     active: true,
@@ -935,10 +931,10 @@ export const seedFeedback: CoachFeedback[] = [
 export const seedNotifications: AppNotification[] = [
   { id: 'ntf-1', userId: 'u-member-1', titleFa: 'تمرین امروز آماده است', titleEn: "Today's workout is ready", bodyFa: 'برنامه سینه و سرشانه منتظر شماست.', bodyEn: 'Your chest and shoulders session is waiting.', kind: 'workout', read: false, createdAt: iso(daysAgo(0), 7, 30), channel: 'in_app' },
   { id: 'ntf-2', userId: 'u-member-1', titleFa: 'یادآوری تغذیه', titleEn: 'Nutrition reminder', bodyFa: 'میان‌وعده امروز را ثبت کنید.', bodyEn: 'Log your afternoon snack.', kind: 'nutrition', read: false, createdAt: iso(daysAgo(0), 12), channel: 'in_app' },
-  { id: 'ntf-3', userId: 'u-member-1', titleFa: 'رزرو خدمات', titleEn: 'Service booking', bodyFa: 'رزرو ماساژ ورزشی شما تأیید شد.', bodyEn: 'Your sports massage booking is confirmed.', kind: 'service', read: true, createdAt: iso(daysAgo(1), 18), channel: 'in_app' },
+  { id: 'ntf-3', userId: 'u-member-1', titleFa: 'رزرو خدمات', titleEn: 'Service booking', bodyFa: 'رزرو استخر شما تأیید شد.', bodyEn: 'Your pool booking is confirmed.', kind: 'service', read: true, createdAt: iso(daysAgo(1), 18), channel: 'in_app' },
   { id: 'ntf-4', userId: 'u-member-1', titleFa: 'دستاورد جدید', titleEn: 'New achievement', bodyFa: 'نشان «تغذیه منظم» را کسب کردید.', bodyEn: 'You earned the “Nutrition Pro” badge.', kind: 'achievement', read: true, createdAt: iso(daysAgo(20), 21), channel: 'in_app' },
   { id: 'ntf-5', userId: 'u-member-1', titleFa: 'پیام مربی', titleEn: 'Coach message', bodyFa: 'رضا مرادی برای شما بازخورد جدید ثبت کرد.', bodyEn: 'Reza Moradi left you new feedback.', kind: 'community', read: false, createdAt: iso(daysAgo(2), 9), channel: 'in_app' },
-  { id: 'ntf-6', userId: 'all', titleFa: 'به K1 GYM SPORT خوش آمدید', titleEn: 'Welcome to K1 GYM SPORT', bodyFa: 'پلتفرم هوشمند باشگاه کیوان صدرا فعال شد.', bodyEn: 'The smart platform of Keivan Sadra is live.', kind: 'system', read: false, createdAt: iso(daysAgo(10), 9), channel: 'in_app' },
+  { id: 'ntf-6', userId: 'all', titleFa: 'به ICE GYM خوش آمدید', titleEn: 'Welcome to ICE GYM', bodyFa: 'پلتفرم هوشمند باشگاه آیس جیم فعال شد.', bodyEn: 'The smart platform of ICE GYM is live.', kind: 'system', read: false, createdAt: iso(daysAgo(10), 9), channel: 'in_app' },
   { id: 'ntf-7', userId: 'u-admin', titleFa: 'اشتراک در آستانه انقضا', titleEn: 'Membership expiring', bodyFa: 'امیر توکلی و پریسا نادری در آستانه تمدید هستند.', bodyEn: 'Amir Tavakoli and Parisa Naderi are nearing renewal.', kind: 'membership', read: false, createdAt: iso(daysAgo(0), 8), channel: 'in_app' },
   { id: 'ntf-8', userId: 'u-admin', titleFa: 'گزارش مالی ماهانه آماده است', titleEn: 'Monthly financial report ready', bodyFa: 'گزارش درآمد و هزینه ماه گذشته آماده دانلود است.', bodyEn: 'Last month’s revenue and expense report is ready.', kind: 'system', read: true, createdAt: iso(daysAgo(3), 10), channel: 'in_app' }
 ];
@@ -1103,18 +1099,17 @@ export function buildSeedDatabase(): Database {
     auditLogs: seedAudit,
     promptVersions,
     settings: {
-      clubNameFa: 'مجموعه ورزشی کیوان صدرا',
-      clubNameEn: 'Keivan Sadra Sports Complex',
+      clubNameFa: 'باشگاه بدنسازی و کراس‌فیت آیس جیم',
+      clubNameEn: 'ICE GYM Fitness & CrossFit Club',
       sloganFa: 'بدن تو. هدف تو. مربی هوش مصنوعی تو.',
       sloganEn: 'Your Body. Your Goals. Your AI Coach.',
-      phone: '09173390032',
-      instagram: 'k1.gym.sport',
-      addressFa: 'شیراز، صدرا، گرین لند — مجموعه ورزشی کیوان',
-      addressEn: 'Sadra, Green Land, Shiraz — Keivan Sports Complex',
-      hoursFa: 'شنبه تا چهارشنبه ۶ صبح تا ۱۲ شب • پنجشنبه ۶ صبح تا ۱۲ شب',
-      hoursEn: 'Sat–Wed 6 AM – 12 AM • Thu 6 AM – 12 AM',
-      mapUrl:
-        'https://www.google.com/maps/place/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87+%D9%88%D8%B1%D8%B2%D8%B4%DB%8C+%DA%A9%DB%8C%D9%88%D8%A7%D9%86/@29.7938922,52.4895909,17z',
+      phone: '',
+      instagram: '',
+      addressFa: 'نشانی باشگاه آیس جیم — به‌زودی اعلام می‌شود',
+      addressEn: 'ICE GYM address — to be announced',
+      hoursFa: 'ساعات کاری — به‌زودی اعلام می‌شود',
+      hoursEn: 'Opening hours — to be announced',
+      mapUrl: '',
       aiProvider: 'local',
       n8nConfigured: Boolean(import.meta.env.VITE_N8N_BASE_URL),
       openaiConfigured: Boolean(import.meta.env.VITE_OPENAI_CONFIGURED),

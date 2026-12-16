@@ -25,10 +25,6 @@ import type { Reservation, ServiceCategory, ServiceOffering } from '@/types';
 const CATEGORY_LABELS: Record<ServiceCategory, { fa: string; en: string }> = {
   training: { fa: 'تمرین', en: 'Training' },
   pool: { fa: 'استخر', en: 'Pool' },
-  snow: { fa: 'اتاق برف', en: 'Snow room' },
-  massage: { fa: 'ماساژ', en: 'Massage' },
-  salon: { fa: 'آرایشگاه', en: 'Salon' },
-  carwash: { fa: 'کارواش', en: 'Carwash' },
   spa: { fa: 'آب‌درمانی', en: 'Spa' },
   recovery: { fa: 'ریکاوری', en: 'Recovery' },
   food: { fa: 'غذا', en: 'Food' }
@@ -77,7 +73,6 @@ export default function Booking() {
   const [slot, setSlot] = useState('');
   const [note, setNote] = useState('');
   const [consent, setConsent] = useState(false);
-  const [vehicleType, setVehicleType] = useState('sedan');
   const [coupon, setCoupon] = useState('');
   const [params] = useSearchParams();
 
@@ -113,7 +108,6 @@ export default function Booking() {
     setConsent(false);
     setNote('');
     setDate(days[0].iso);
-    setVehicleType('sedan');
     setCoupon('');
   };
 
@@ -153,7 +147,6 @@ export default function Booking() {
       startTime: slot,
       durationMin: duration,
       note: note || undefined,
-      vehicleType: selected.category === 'carwash' ? vehicleType : undefined,
       consent: selected.requiresConsent ? consent : undefined,
       couponCode: couponCheck?.ok ? normalizeCouponCode(coupon) : undefined
     });
@@ -171,8 +164,8 @@ export default function Booking() {
         title={fa ? 'رزرو خدمات باشگاه' : 'Book a club service'}
         subtitle={
           fa
-            ? 'استخر، اتاق برف، ماساژ، آرایشگاه، کارواش، تمرین خصوصی و ریکاوری — همه از یک موتور رزرو.'
-            : 'Pool, snow room, massage, salon, carwash, private training and recovery — one booking engine.'
+            ? 'استخر، سونا، پیلاتس، تمرین خصوصی و ریکاوری — همه از یک موتور رزرو.'
+            : 'Pool, sauna, pilates, private training and recovery — one booking engine.'
         }
         actions={
           <div className="flex items-center gap-2 rounded-2xl border border-lime/20 bg-lime/5 px-3.5 py-2 text-xs">
@@ -394,16 +387,6 @@ export default function Booking() {
               </Field>
             </div>
 
-            {selected.category === 'carwash' ? (
-              <Field label={fa ? 'نوع خودرو' : 'Vehicle type'}>
-                <Select value={vehicleType} onChange={(e) => setVehicleType(e.target.value)}>
-                  <option value="sedan">{fa ? 'سدان' : 'Sedan'}</option>
-                  <option value="suv">{fa ? 'شاسی‌بلند' : 'SUV'}</option>
-                  <option value="pickup">{fa ? 'وانت' : 'Pickup'}</option>
-                </Select>
-              </Field>
-            ) : null}
-
             <div>
               <p className="label">{fa ? 'ساعت خالی' : 'Available times'}</p>
               <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
@@ -460,7 +443,7 @@ export default function Booking() {
               <Input
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
-                placeholder="KEIVAN..."
+                placeholder="ICE10"
                 dir="ltr"
                 className={cn(couponCheck && !couponCheck.ok && 'border-coral/50')}
               />

@@ -10,14 +10,14 @@ import { Badge, Button, Card, EmptyState, PageHeader } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
 const FILTERS = [
-  { id: 'neon', fa: 'نئون سبز', en: 'Neon green', tint: 'rgba(116,244,1,0.14)', border: '#74F401', hours: 24 },
-  { id: 'forest', fa: 'سبز عمیق', en: 'Deep green', tint: 'rgba(2,71,20,0.35)', border: '#2CBE17', hours: 72 },
+  { id: 'neon', fa: 'یخ آبی', en: 'Ice blue', tint: 'rgba(111,190,226,0.22)', border: '#6FBEE2', hours: 24 },
+  { id: 'forest', fa: 'سرمه‌ای عمیق', en: 'Deep navy', tint: 'rgba(6,31,48,0.45)', border: '#0B4E74', hours: 72 },
   { id: 'gold', fa: 'طلایی', en: 'Gold', tint: 'rgba(212,175,55,0.18)', border: '#d4af37', hours: 72 },
   { id: 'mono', fa: 'تک‌رنگ', en: 'Mono', tint: 'rgba(255,255,255,0.08)', border: '#e5e7eb', hours: 24 },
   { id: 'film', fa: 'فیلم قدیمی', en: 'Vintage film', tint: 'rgba(120,80,40,0.2)', border: '#c08552', hours: 168 }
 ] as const;
 
-const brandMark = typeof Image === 'undefined' ? null : Object.assign(new Image(), { src: `${import.meta.env.BASE_URL}brand/k1-mark-192.png` });
+const brandMark = typeof Image === 'undefined' ? null : Object.assign(new Image(), { src: `${import.meta.env.BASE_URL}brand/ice-logo-192.png` });
 
 export default function PhotoBoothPage() {
   const { i18n } = useTranslation();
@@ -117,7 +117,7 @@ export default function PhotoBoothPage() {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 44px "Space Grotesk", Peyda, Vazirmatn, sans-serif';
-    ctx.fillText('K1 GYM SPORT', 846, 790);
+    ctx.fillText('ICE GYM', 846, 790);
     ctx.font = '30px Peyda, Vazirmatn, sans-serif';
     ctx.fillStyle = activeFilter.border;
     ctx.fillText(fa ? activeFilter.fa : activeFilter.en, 846, 834);
@@ -174,7 +174,7 @@ export default function PhotoBoothPage() {
               />
             ) : null}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-scrim/95 to-transparent p-4 text-on-scrim">
-              <p className="k1-wordmark text-sm">K1 GYM SPORT</p>
+              <p className="k1-wordmark text-sm">ICE GYM</p>
               <p className="text-[10px]" style={{ color: activeFilter.border }}>
                 {fa ? activeFilter.fa : activeFilter.en}
               </p>
@@ -280,7 +280,7 @@ export default function PhotoBoothPage() {
                       {session.dataUrl ? (
                         <a
                           href={session.dataUrl}
-                          download={`keivan-photo-${session.id}.jpg`}
+                          download={`icegym-photo-${session.id}.jpg`}
                           className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-lime/15 py-1.5 text-[9px] font-bold text-lime"
                         >
                           <Download className="size-3" /> {fa ? 'دانلود' : 'Download'}
